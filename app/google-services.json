@@ -1,0 +1,181 @@
+{
+  "project_info": {
+    "project_number": "91297038070",
+    "project_id": "iops-ver2",
+    "storage_bucket": "iops-ver2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:09a6c6ebde5915094276d7",
+        "android_client_info": {
+          "package_name": "com.knowledgeflex.iopssite"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:c764f8def2d4ec124276d7",
+        "android_client_info": {
+          "package_name": "com.knowledgeflex.mssiopssite"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:e2fc50aa93d0f08e4276d7",
+        "android_client_info": {
+          "package_name": "com.knowledgeflex.st_iops"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:6f33beceb1b4e0704276d7",
+        "android_client_info": {
+          "package_name": "com.knowledgeflex.sxp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:c23e6a4c017353b54276d7",
+        "android_client_info": {
+          "package_name": "com.sisindia.ai.android.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:7880df65c32492964276d7",
+        "android_client_info": {
+          "package_name": "com.sisindia.ai.android.guard"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:1f8118947dd8b6d94276d7",
+        "android_client_info": {
+          "package_name": "com.sisindia.ai.android.slv"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:4859f381d5046fc94276d7",
+        "android_client_info": {
+          "package_name": "com.sisindia.ai.android.uat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91297038070:android:54167f4670b2409d4276d7",
+        "android_client_info": {
+          "package_name": "com.sisindia.ai.android.uniq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
