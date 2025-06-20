@@ -14,9 +14,11 @@ data class NotificationDataEntity(
 
     @PrimaryKey(autoGenerate = true) var ids: Int = 0,
 
-//    @Ignore
     @SerializedName("id")
     var notificationId: String? = null,
+
+    @SerializedName("notificationMasterId")
+    var notificationMasterId: String? = null,
 
     @SerializedName("mode")
     var mode: String? = null,
@@ -44,12 +46,6 @@ data class NotificationDataEntity(
 
     @SerializedName("callbackurl")
     var callBackUrl: String = "",
-
-    @SerializedName("videourl")
-    var videoUrl: String = "",
-
-    @SerializedName("meetingRoom")
-    var meetingRoom: String = "",
 
     @SerializedName("createdDateTime")
     var createdDateTime: String = "",

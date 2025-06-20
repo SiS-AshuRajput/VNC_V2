@@ -1,20 +1,23 @@
 package com.sisindia.ai.android.features.videocall
 
 import android.app.Activity
-import android.view.View
+import android.os.Message
 import android.view.WindowManager
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationManagerCompat
 import androidx.databinding.DataBindingUtil
+import com.droidcommons.preference.Prefs
 import com.sisindia.ai.android.R
 import com.sisindia.ai.android.base.IopsBaseActivity
 import com.sisindia.ai.android.constants.IntentConstants
+import com.sisindia.ai.android.constants.NavigationConstants
+import com.sisindia.ai.android.constants.PrefConstants
 import com.sisindia.ai.android.databinding.ActivityVideoCallBinding
 import com.sisindia.ai.android.features.imagecapture.CaptureImageActivityV2
 import com.sisindia.ai.android.firebase.RingtonePlayer
 import com.sisindia.ai.android.room.entities.AttachmentEntity
 import org.parceler.Parcels
+import timber.log.Timber
 
 /**
  * Created by Ashu Rajput on 06/17/2025.
@@ -42,7 +45,7 @@ class VideoCallActivity : IopsBaseActivity() {
 
     override fun onCreated() {
 
-//        Timber.e(Prefs.getString(PrefConstants.FCM_TOKEN))
+        Timber.e(Prefs.getString(PrefConstants.FCM_TOKEN))
 
         window.setFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND,
             WindowManager.LayoutParams.FLAG_DIM_BEHIND)
@@ -54,25 +57,13 @@ class VideoCallActivity : IopsBaseActivity() {
             WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL)
 
         if (isComingAfterLogin) {
-            binding.dialogMessage.text = resources.getString(R.string.string_welcome_msg)
-            binding.dialogNoButton.visibility = View.GONE
-            binding.dialogYesButton.visibility = View.GONE
+//            binding.dialogNoButton.visibility = View.GONE
+//            binding.dialogYesButton.visibility = View.GONE
+            viewModel.needToShowButtons.set(false)
         } else if (!isCallAccepted) {
-            binding.dialogNoButton.visibility = View.GONE
-            binding.dialogYesButton.visibility = View.GONE
-            Toast.makeText(this, "Call rejected by employee", Toast.LENGTH_SHORT).show()
-            finish()
+            viewModel.callApiToUpdateQuestionStatus(false)
         } else {
-            binding.dialogMessage.text = "Please take selfie with complete uniform"
-        }
-
-        binding.dialogNoButton.setOnClickListener {
-            Toast.makeText(this, "Call API to update question status", Toast.LENGTH_SHORT).show()
-            finish()
-        }
-
-        binding.dialogYesButton.setOnClickListener {
-            openCamera()
+            viewModel.getQuestionViaId()
         }
     }
 
@@ -80,6 +71,12 @@ class VideoCallActivity : IopsBaseActivity() {
         intent.extras?.let { bundle ->
             if (bundle.containsKey(IntentConstants.IS_COMING_AFTER_LOGIN)) {
                 isComingAfterLogin = bundle.getBoolean(IntentConstants.IS_COMING_AFTER_LOGIN)
+            }
+            if (bundle.containsKey(IntentConstants.QUESTION_MASTER_ID)) {
+                val masterId = bundle.getString(IntentConstants.QUESTION_MASTER_ID)
+                masterId?.toInt().let { id ->
+                    viewModel.obsQuestionId.set(id!!)
+                }
             }
             if (bundle.containsKey(IntentConstants.IS_CALL_ACCEPTED)) {
                 isCallAccepted = bundle.getBoolean(IntentConstants.IS_CALL_ACCEPTED)
@@ -97,6 +94,12 @@ class VideoCallActivity : IopsBaseActivity() {
     }
 
     override fun initViewState() {
+        liveData.observe(this) { message: Message ->
+            when (message.what) {
+                NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA -> openCamera()
+                NavigationConstants.OPEN_VIRTUAL_NC_TASK_REJECT -> finish()
+            }
+        }
     }
 
     private fun openCamera() {
@@ -117,7 +120,7 @@ class VideoCallActivity : IopsBaseActivity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (isComingAfterLogin)
+        if (isComingAfterLogin || !viewModel.needToShowButtons.get())
             super.onBackPressed()
     }
 }

@@ -72,6 +72,7 @@ import com.sisindia.ai.android.room.dao.SiteTypeDao;
 import com.sisindia.ai.android.room.dao.TaskDao;
 import com.sisindia.ai.android.room.dao.TaskTypeDao;
 import com.sisindia.ai.android.room.dao.UserMasterDataDao;
+import com.sisindia.ai.android.room.dao.VirtualNcDao;
 import com.sisindia.ai.android.room.dao.WageCenterDao;
 
 import javax.inject.Singleton;
@@ -494,5 +495,11 @@ public class IopsDatabaseModule {
     @Provides
     DynamicTaskDao provideDynamicTaskDao(IopsDatabase iopsDatabase) {
         return iopsDatabase.dynamicTaskDao();
+    }
+
+    @Singleton
+    @Provides
+    VirtualNcDao provideVNc(IopsDatabase iopsDatabase) {
+        return iopsDatabase.virtualNcDao();
     }
 }

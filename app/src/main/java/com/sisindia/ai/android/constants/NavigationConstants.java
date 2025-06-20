@@ -247,4 +247,6 @@ public interface NavigationConstants {
     int OPEN_DATE_TIME_PICKER = 242;
     int OPEN_NUDGES_DASHBOARD = 243;
     int OPEN_DYNAMIC_NUDGE_SCREEN = 244;
+    int OPEN_VIRTUAL_NC_TASK_CAMERA = 245;
+    int OPEN_VIRTUAL_NC_TASK_REJECT = 246;
 }

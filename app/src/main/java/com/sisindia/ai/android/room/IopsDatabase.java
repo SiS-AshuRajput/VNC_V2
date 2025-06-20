@@ -70,6 +70,7 @@ import com.sisindia.ai.android.room.dao.SiteTypeDao;
 import com.sisindia.ai.android.room.dao.TaskDao;
 import com.sisindia.ai.android.room.dao.TaskTypeDao;
 import com.sisindia.ai.android.room.dao.UserMasterDataDao;
+import com.sisindia.ai.android.room.dao.VirtualNcDao;
 import com.sisindia.ai.android.room.dao.WageCenterDao;
 import com.sisindia.ai.android.room.entities.AIProfileEntity;
 import com.sisindia.ai.android.room.entities.ActionPlanEntity;
@@ -151,6 +152,7 @@ import com.sisindia.ai.android.room.entities.SiteStrengthEntity;
 import com.sisindia.ai.android.room.entities.SiteTypeEntity;
 import com.sisindia.ai.android.room.entities.TaskEntity;
 import com.sisindia.ai.android.room.entities.TaskTypeEntity;
+import com.sisindia.ai.android.room.entities.VirtualNcMasterEntity;
 import com.sisindia.ai.android.room.entities.WageCenterEntity;
 import com.sisindia.ai.android.utils.GeoLocationConverter;
 import com.sisindia.ai.android.utils.MetaDataConverter;
@@ -237,6 +239,7 @@ import com.sisindia.ai.android.utils.MetaDataConverter;
         DynamicFormEntity.class,
         PractoQuestionEntity.class,
         CheckInOutEntity.class,
+        VirtualNcMasterEntity.class,
 }, version = 1, exportSchema = false)
 @TypeConverters({MetaDataConverter.class, GeoLocationConverter.class})
 public abstract class IopsDatabase extends RoomDatabase {
@@ -374,4 +377,6 @@ public abstract class IopsDatabase extends RoomDatabase {
     public abstract NotificationsDao notificationsDao();
 
     public abstract DynamicTaskDao dynamicTaskDao();
+
+    public abstract VirtualNcDao virtualNcDao();
 }

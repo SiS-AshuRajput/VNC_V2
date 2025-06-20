@@ -1,9 +1,8 @@
 package com.sisindia.ai.android.firebase;
 
 import static com.sisindia.ai.android.constants.IntentConstants.IS_CALL_ACCEPTED;
-import static com.sisindia.ai.android.constants.IntentConstants.MEETING_ROOM;
 import static com.sisindia.ai.android.constants.IntentConstants.NOTIFICATION_ID;
-import static com.sisindia.ai.android.constants.IntentConstants.VIDEO_SERVER_URL;
+import static com.sisindia.ai.android.constants.IntentConstants.QUESTION_MASTER_ID;
 import static com.sisindia.ai.android.constants.PrefConstants.FCM_TOKEN;
 
 import android.annotation.SuppressLint;
@@ -13,7 +12,6 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.media.RingtoneManager;
 import android.net.Uri;
@@ -110,11 +108,8 @@ public class IopsMessagingService extends FirebaseMessagingService {
                     silentNotificationOrReadOnly(model, true);
                     handleSilentNotification(model);
                 } else if (Integer.parseInt(model.getMode()) == NotificationMode.VIDEO_CALL.getMode()) {
-                    /*Intent serviceIntent = new Intent(this, CallNotificationService.class);
-                    serviceIntent.putExtra("CALLER_NAME", model.getMessage());
-                    serviceIntent.putExtra("NOTIF_ID", model.getNotificationId());
-                    ContextCompat.startForegroundService(this, serviceIntent);*/
-                    showIncomingCallNotification(this, model.getNotificationId(), model.getMessage());
+                    showIncomingCallNotification(this, model.getNotificationId(), model.getMessage(),
+                            model.getNotificationMasterId());
                 }
                 insertNotificationToDB(model);
             }
@@ -127,7 +122,6 @@ public class IopsMessagingService extends FirebaseMessagingService {
     @Override
     public void onNewToken(@NonNull String s) {
         super.onNewToken(s);
-//        Timber.d("On New token %s", s);
         Prefs.putString(FCM_TOKEN, s);
     }
 
@@ -195,11 +189,11 @@ public class IopsMessagingService extends FirebaseMessagingService {
                     intent = new Intent(this, NudgesDynamicActivity.class)
                             .putExtra(IntentConstants.DYNAMIC_FORM_ID, notificationMO.getNotificationId());
                     break;
-                case "VIDEO_CALL":
+                /*case "VIDEO_CALL":
                     intent = new Intent(this, VideoCallActivity.class)
                             .putExtra(VIDEO_SERVER_URL, notificationMO.getVideoUrl())
                             .putExtra(MEETING_ROOM, notificationMO.getMeetingRoom());
-                    break;
+                    break;*/
                 default:
                     intent = new Intent(this, SplashFragment.class);
                     break;
@@ -343,15 +337,17 @@ public class IopsMessagingService extends FirebaseMessagingService {
         manager.notify(notificationId, builder.build());
     }*/
 
-    private void showIncomingCallNotification(Context context, String id, String title) {
+    private void showIncomingCallNotification(Context context, String id, String title, String masterId) {
 
         Intent acceptIntent = new Intent(this, VideoCallActivity.class)
                 .putExtra(IS_CALL_ACCEPTED, true)
+                .putExtra(QUESTION_MASTER_ID, masterId)
                 .putExtra(NOTIFICATION_ID, id);
         acceptIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
         Intent rejectIntent = new Intent(this, VideoCallActivity.class)
                 .putExtra(IS_CALL_ACCEPTED, false)
+                .putExtra(QUESTION_MASTER_ID, masterId)
                 .putExtra(NOTIFICATION_ID, id);
         rejectIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
@@ -361,10 +357,14 @@ public class IopsMessagingService extends FirebaseMessagingService {
         PendingIntent rejectPendingIntent = PendingIntent.getActivity(
                 this, 2, rejectIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        /*Intent fullScreenIntent = new Intent(context, VideoCallActivity.class);
+        Intent fullScreenIntent = new Intent(context, VideoCallActivity.class)
+                .putExtra(IS_CALL_ACCEPTED, true)
+                .putExtra(QUESTION_MASTER_ID, masterId)
+                .putExtra(NOTIFICATION_ID, id);
+
         fullScreenIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent fullScreenPendingIntent = PendingIntent.getActivity(context, 3, fullScreenIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);*/
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, "call_channel")
                 .setSmallIcon(R.drawable.ic_incoming_call)
@@ -375,7 +375,7 @@ public class IopsMessagingService extends FirebaseMessagingService {
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .addAction(R.drawable.ic_tick_mark, "Accept", acceptPendingIntent)
                 .addAction(R.drawable.ic_cross, "Reject", rejectPendingIntent)
-//                .setFullScreenIntent(fullScreenPendingIntent, true)
+                .setFullScreenIntent(fullScreenPendingIntent, true)
                 .setAutoCancel(false)
                 .setOngoing(true)
                 .setSound(null);
@@ -385,7 +385,7 @@ public class IopsMessagingService extends FirebaseMessagingService {
             NotificationChannel channel = new NotificationChannel("call_channel", "Call Notifications",
                     NotificationManager.IMPORTANCE_HIGH);
             channel.setDescription("Incoming call alerts");
-            channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
+//            channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
             channel.setSound(null, null);
             channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             manager.createNotificationChannel(channel);

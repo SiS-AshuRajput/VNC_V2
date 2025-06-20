@@ -66,4 +66,5 @@ public interface IntentConstants {
     String IS_COMING_AFTER_LOGIN = "IsComingAfterLogin";
     String IS_CALL_ACCEPTED = "IS_CALL_ACCEPTED";
     String NOTIFICATION_ID = "NotificationId";
+    String QUESTION_MASTER_ID = "QuestionMasterId";
 }
