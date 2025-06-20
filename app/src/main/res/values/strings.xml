@@ -864,7 +864,7 @@
 <!--    <string name="no_notification_msg">You have no notification right now.\nClick continue to go back to dashboard</string>-->
     <string name="no_notification_msg">You have no notification right now.\nYou may try later</string>
     <string name="string_decline">Decline</string>
-    <string name="string_video_call_msg">NQC आपसे कॉल पर जुड़ना चाहता है कृपया वीडियो कॉल स्वीकार करें</string>
-    <string name="string_welcome_msg">Welcome!,\nNo video call received</string>
+<!--    <string name="string_video_call_msg">NQC आपसे कॉल पर जुड़ना चाहता है कृपया वीडियो कॉल स्वीकार करें</string>-->
+    <string name="string_welcome_msg">Welcome!\nNo video call notification has been received from NQC</string>
 
 </resources>

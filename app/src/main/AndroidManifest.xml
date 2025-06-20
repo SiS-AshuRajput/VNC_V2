@@ -70,7 +70,8 @@
 
         <activity
             android:name=".features.videocall.VideoCallActivity"
-            android:theme="@style/TransparentActivityTheme" />
+            android:theme="@style/TransparentActivityTheme"/>
+<!--        android:theme="@style/TransparentActivityTheme"-->
 
         <activity
             android:name=".features.dashboard.DashBoardActivity"

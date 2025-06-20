@@ -62,6 +62,7 @@ import com.sisindia.ai.android.uimodels.attachments.SelfieAttachmentMetadata;
 import com.sisindia.ai.android.uimodels.barracks.BarrackUpdateBodyMO;
 import com.sisindia.ai.android.uimodels.nudges.PendingNudgesResponseMO;
 import com.sisindia.ai.android.uimodels.tasks.ClientDetailsResponseMO;
+import com.sisindia.ai.android.uimodels.vnc.VirtualNcResponseMO;
 
 import java.util.List;
 
@@ -75,16 +76,12 @@ import retrofit2.http.Query;
 public interface CoreApi {
 
     String IS_DUTY_ON = "api/Employee/DutyONOFF";
-    //    String DAILY_TIME_LINE = "api/TimeLine/Add";
-    //    String GET_EMPLOYEE_REWARD_SUMMARY = "api/Employee/GetRewardFineSummary";
-//    String AZURE_SHARED_SAS_TOKEN = "api/Storage/GetAzSASToken";
-//    String EMPLOYEE_SITES = "api/Employee/EmployeeSites";
     String ISSUE_SUMMARY = "api/Complaint/IssueSummary";
     String GET_EMPLOYEE_DETAIL = "api/Employee/GetEmployee";
     String ADD_REWARD_FINE = "api/Employee/AddRewardFine";
     String ADD_GRIEVANCE = "api/Grievance/Add";
     String ADD_COMPLAINT = "api/Complaint/Add";
-    String UPDATE_COMPLAINT = "api/Complaint/Update";//https://iops2core-uat.azurewebsites.net/api/Complaint/Update
+    String UPDATE_COMPLAINT = "api/Complaint/Update";
     String ADD_OR_UPDATE_SITE_TASK = "api/SiteTask/AddSiteTask";
     String ADD_KIT_REQUEST = "api/Kit/AddKitRequest";
     String GET_DASHBOARD_ROTA = "api/Rota/GetRota";
@@ -110,7 +107,6 @@ public interface CoreApi {
     String PERFORMANCE_EFFORTS = "api/Performance/GetPerformanceEfforts";
     String PERFORMANCE_ROTA_COMPLIANCE = "api/Rota/GetRotaSummary";
     String REFRESHED_SITE_LIST = "api/Site/GetSiteMasters";
-    //    String KIT_DISTRIBUTION_LIST = "api/Kit/GetKitDistributionList";
     String KIT_DISTRIBUTION_LIST = "api/Kit/GetKitDistributionList_V1";
     String UPDATE_KIT_DISTRIBUTION_LIST = "/api/Kit/UpdateKitDistribution";
     String AO_CONVEYANCE = "api/TimeLine/GetAOConveyance";
@@ -125,7 +121,6 @@ public interface CoreApi {
     String CLOSE_IMPROVEMENT_PLAN = "api/ImprovementPlan/CloseImprovementPlan";
     String AO_MONTHLY_CONVEYANCE_REPORT = "api/ConveyanceApproval/GetAreaOfficerReports";
     String AO_CONVEYANCE_SUMMARY = "api/ConveyanceApproval/GetAOConveyanceSummary";
-    //    String GET_QUESTION_JSON = "api/Raising/GetAllRaisingQuestion";
     String POST_DUTY_ON_ATTACHMENT = "api/Attachment/Add";
     String GET_EMPLOYEE_MASTER_DATA = "api/Employee/GetEmployeeMaster";
     String GET_SALES_REFERENCE_DATA = "api/SalesRecommendation/Get";
@@ -142,10 +137,10 @@ public interface CoreApi {
     String GET_EVENTS_LIST = "api/Employee/GetEvent";
     String GET_SITE_DISBANDMENT = "api/SiteDisbandment/GetSiteDisbandmentSummary";
     String ADD_DISBANDMENT_SITE = "api/SiteDisbandment/AddRequests";
-    //    String GET_CLIENT_LIST = "api/Customer/GetCustomerContactsV1";
     String GET_CLIENT_LIST = "api/Customer/GetCustomerContactsBySiteId";
     String UPDATE_NUDGE_RESPONSE = "api/NudgeNotification/UpdatedResponse";
     String GET_PENDING_NUDGES = "api/NudgeNotification/GetNudgeNotificationResponses";
+    String GET_VIRTUAL_NC_QUESTION = "api/SiteTask/GetVirtualNCQuestion";
 
     @POST(UPDATE_DEVICE_INFO)
     Single<JsonObject> updateDeviceInfo(@Body DeviceInfo item);
@@ -389,4 +384,7 @@ public interface CoreApi {
 
     @GET(GET_PENDING_NUDGES)
     Single<PendingNudgesResponseMO> getPendingNudges(@Query("date") String date);
+
+    @GET(GET_VIRTUAL_NC_QUESTION)
+    Single<VirtualNcResponseMO> getVirtualNCQuestion();
 }

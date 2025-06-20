@@ -23,21 +23,16 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import com.sisindia.ai.android.BuildConfig;
 import com.sisindia.ai.android.base.BaseNetworkResponse;
 import com.sisindia.ai.android.base.IopsBaseViewModel;
-import com.sisindia.ai.android.commons.SyncPOA;
 import com.sisindia.ai.android.constants.PrefConstants;
 import com.sisindia.ai.android.models.AuthResponse;
 import com.sisindia.ai.android.models.AuthorizationValues;
 import com.sisindia.ai.android.models.DeviceInfo;
 import com.sisindia.ai.android.models.UserOnBoardModel;
 import com.sisindia.ai.android.room.dao.AIProfileDao;
+import com.sisindia.ai.android.room.dao.VirtualNcDao;
 import com.sisindia.ai.android.workers.CommonMasterDataWorker;
-import com.sisindia.ai.android.workers.ComplaintWorker;
-import com.sisindia.ai.android.workers.EmployeesRewardFineWorker;
-import com.sisindia.ai.android.workers.GrievanceWorker;
 import com.sisindia.ai.android.workers.RotaTaskWorker;
-import com.sisindia.ai.android.workers.SyncPoaWorker;
 import com.sisindia.ai.android.workers.UserMasterDataWorkerV2;
-import com.sisindia.ai.android.workers.WeekRotaTaskWorker;
 
 import javax.inject.Inject;
 
@@ -50,14 +45,14 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
     public ObservableField<String> otpText = new ObservableField<>("");
     public ObservableField<String> phoneNumber = new ObservableField<>(Prefs.getString(PrefConstants.COUNTRY_CODE).concat("-").concat(Prefs.getString(PrefConstants.USER_MOBILE_NUMBER)));
     public ObservableBoolean isDataSyncing = new ObservableBoolean(false);
-
     public OnOtpCompletionListener otpCompletionListener = otp -> {
-//        Toast.makeText(getApplication(), "Submitting OTP.....", Toast.LENGTH_SHORT).show();
-//        onValidateBtnClick(null);
     };
 
     @Inject
     public AIProfileDao aiProfileDao;
+
+    @Inject
+    public VirtualNcDao virtualNcDao;
 
     @Inject
     public DeviceInfo deviceInfo;
@@ -101,7 +96,6 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
                     .subscribeOn(Schedulers.newThread())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(rows -> {
-
                     }, Timber::e));
 
             Prefs.putBoolean(PrefConstants.IS_LOGGED_IN, true);
@@ -139,53 +133,27 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
                         }, this::onApiError));
             });
 
-            //update device info
-            /*FirebaseInstanceId.getInstance().getInstanceId().addOnSuccessListener(instanceIdResult -> {
-
-                Prefs.putString(PrefConstants.FCM_TOKEN, instanceIdResult.getToken());
-                deviceInfo.appToken = instanceIdResult.getToken();
-                deviceInfo.phoneNumber = Prefs.getString(PrefConstants.COUNTRY_CODE).concat("-").concat(Prefs.getString(PrefConstants.USER_MOBILE_NUMBER));
-
-                addDisposable(coreApi.updateDeviceInfo((deviceInfo))
-                        .compose(transformSingle())
-                        .subscribe(jsonObject -> Timber.i("Device Info update success"), this::onApiError));
-
-                addDisposable(coreApi.fetchAIProfile()
-                        .compose(transformSingle())
-                        .subscribe(response -> {
-                            if (response != null && response.getAiProfileData() != null) {
-                                Prefs.putInt(PrefConstants.AREA_INSPECTOR_ID, response.getAiProfileData().id);
-                                Prefs.putString(PrefConstants.AREA_INSPECTOR_NAME, response.getAiProfileData().employeeName);
-                                Prefs.putString(PrefConstants.AREA_INSPECTOR_CODE, response.getAiProfileData().employeeNo);
-                                addDisposable(aiProfileDao.insertMasterAIDetails(response.getAiProfileData())
-                                        .subscribeOn(Schedulers.newThread())
-                                        .observeOn(AndroidSchedulers.mainThread())
-                                        .subscribe(row -> Timber.i("Ai Profile inserted"), Timber::e));
-                            } else {
-                                showToast("Unable to get Profile");
-                            }
-                        }, this::onApiError));
-            });*/
-
             oneTimeWorkerWithNetwork(CommonMasterDataWorker.class);
             oneTimeWorkerWithNetwork(UserMasterDataWorkerV2.class);
+
+            getVirtualNcQuestions();
 
             Data rotaData = new Data.Builder().putInt(RotaTaskWorker.class.getSimpleName(),
                     RotaTaskWorker.RotaTaskWorkerType.SYNC_FROM_SERVER.getWorkerType()).build();
             oneTimeWorkerWithInputData(RotaTaskWorker.class, rotaData);
 
-            Data grievanceData = new Data.Builder().putInt(GrievanceWorker.class.getSimpleName(),
+           /* Data grievanceData = new Data.Builder().putInt(GrievanceWorker.class.getSimpleName(),
                     GrievanceWorker.GrievanceWorkerType.SYNC_FROM_SERVER.getWorkerType()).build();
             oneTimeWorkerWithInputData(GrievanceWorker.class, grievanceData);
 
             Data complaintData = new Data.Builder().putInt(ComplaintWorker.class.getSimpleName(),
                     ComplaintWorker.ComplaintWorkerType.SYNC_FROM_SERVER.getWorkerType()).build();
-            oneTimeWorkerWithInputData(ComplaintWorker.class, complaintData);
+            oneTimeWorkerWithInputData(ComplaintWorker.class, complaintData);*/
 
-            oneTimeWorkerWithNetwork(WeekRotaTaskWorker.class);
+//            oneTimeWorkerWithNetwork(WeekRotaTaskWorker.class);
 
             /*SYNCING EMPLOYEES AND FINE-REWARD DATA*/
-            oneTimeWorkerWithNetwork(EmployeesRewardFineWorker.class);
+//            oneTimeWorkerWithNetwork(EmployeesRewardFineWorker.class);
 
             handler.postDelayed(this::syncAtRiskAndIpPoaFromServer, delayTime);
 
@@ -198,6 +166,23 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
         message.what = OPEN_LOGIN;
         liveData.postValue(message);
     }*/
+
+    private void getVirtualNcQuestions() {
+        addDisposable(coreApi.getVirtualNCQuestion()
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe((response, throwable) -> {
+                    if (throwable != null) {
+                        return;
+                    }
+                    if (response.getData() != null && !response.getData().isEmpty()) {
+                        addDisposable(virtualNcDao.insertAll(response.getData())
+                                .subscribeOn(Schedulers.newThread())
+                                .observeOn(AndroidSchedulers.mainThread())
+                                .subscribe(row -> Timber.i("All VNC Question inserted"), Timber::e));
+                    }
+                }));
+    }
 
     public void onResendOtpClick(View view) {
         setIsLoading(true);
@@ -224,14 +209,14 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
 
     private void syncAtRiskAndIpPoaFromServer() {
 
-        Data atRiskData = new Data.Builder().putInt(SyncPoaWorker.class.getSimpleName(),
+        /*Data atRiskData = new Data.Builder().putInt(SyncPoaWorker.class.getSimpleName(),
                 SyncPOA.AT_RISK.getTypeId()).build();
-        oneTimeWorkerWithInputData(SyncPoaWorker.class, atRiskData);
+        oneTimeWorkerWithInputData(SyncPoaWorker.class, atRiskData);*/
 
         handler.postDelayed(() -> {
-            Data improvementData = new Data.Builder().putInt(SyncPoaWorker.class.getSimpleName(),
+            /*Data improvementData = new Data.Builder().putInt(SyncPoaWorker.class.getSimpleName(),
                     SyncPOA.IMPROVEMENT_PLAN.getTypeId()).build();
-            oneTimeWorkerWithInputData(SyncPoaWorker.class, improvementData);
+            oneTimeWorkerWithInputData(SyncPoaWorker.class, improvementData);*/
             message.what = OPEN_DASH_BOARD;
             liveData.postValue(message);
         }, 5000);

@@ -8,7 +8,6 @@ import android.graphics.Color
 import android.os.Message
 import android.widget.DatePicker
 import androidx.databinding.DataBindingUtil
-import androidx.lifecycle.Observer
 import com.droidcommons.preference.Prefs
 import com.sisindia.ai.android.R
 import com.sisindia.ai.android.base.IopsBaseActivity
@@ -60,27 +59,27 @@ class ClosePOAActivity : IopsBaseActivity() {
     }
 
     override fun initViewState() {
-        liveData.observe(this,
-            Observer { message: Message ->
-                when (message.what) {
-                    NavigationConstants.OPEN_DASH_BOARD -> {
-                    }
-                    NavigationConstants.OPEN_DATE_PICKER -> {
-                        openDatePicker()
-                    }
-                    NavigationConstants.OPEN_POA_CONFIRM_BY_PHOTO -> {
-                        openPhotoCapture()
-                    }
-                    NavigationConstants.ON_POA_INSERTED_SUCCESSFULLY -> {
-                        openClosedPOADialog()
-                    }
-                    NavigationConstants.ON_VIEW_ALL_POA -> {
-                        message.what = NavigationConstants.ON_VIEW_ALL_POA
-                        liveData.postValue(message)
-                        finish()
-                    }
+        liveData.observe(this
+        ) { message: Message ->
+            when (message.what) {
+                NavigationConstants.OPEN_DASH_BOARD -> {
                 }
-            })
+                NavigationConstants.OPEN_DATE_PICKER -> {
+                    openDatePicker()
+                }
+                NavigationConstants.OPEN_POA_CONFIRM_BY_PHOTO -> {
+                    openPhotoCapture()
+                }
+                NavigationConstants.ON_POA_INSERTED_SUCCESSFULLY -> {
+                    openClosedPOADialog()
+                }
+                NavigationConstants.ON_VIEW_ALL_POA -> {
+                    message.what = NavigationConstants.ON_VIEW_ALL_POA
+                    liveData.postValue(message)
+                    finish()
+                }
+            }
+        }
     }
 
     private fun openDatePicker() {
