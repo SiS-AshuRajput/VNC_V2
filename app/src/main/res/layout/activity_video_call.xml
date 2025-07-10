@@ -17,84 +17,6 @@
         android:layout_height="match_parent"
         android:background="@android:color/transparent"
         android:gravity="center">
-        <!---->
-
-        <!--        <com.droidcommons.views.roundedimageview.RoundedImageView-->
-        <!--            android:layout_width="@dimen/_120sdp"-->
-        <!--            android:layout_height="@dimen/_120sdp"-->
-        <!--            android:scaleType="fitXY"-->
-        <!--            app:riv_oval="true"-->
-        <!--            app:riv_corner_radius="@dimen/_30sdp"-->
-        <!--            app:srcCompat="@drawable/ic_vnc_bg" />-->
-
-        <!--<androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/vncBG"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:scaleType="fitXY"
-            android:src="@drawable/ic_vnc_bg"/>-->
-
-        <!--<androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/drawable_top_corner"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:layout_marginTop="@dimen/_170sdp"
-            android:paddingBottom="@dimen/_26sdp">
-
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/BlackTitleTextColor18"
-                android:id="@+id/dialogMessage"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:gravity="center_horizontal"
-                android:text="@string/string_video_call_msg"
-                android:textColor="@color/textColorBlackBold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/dialogNoButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:background="@drawable/border_round_red_body"
-                android:gravity="center"
-                android:text="@string/string_decline"
-                android:paddingStart="@dimen/_24ssp"
-                android:paddingEnd="@dimen/_24ssp"
-                android:paddingTop="@dimen/_10ssp"
-                android:paddingBottom="@dimen/_10ssp"
-                android:textColor="@color/colorWhite"
-                android:textSize="@dimen/_13ssp"
-                app:layout_constraintEnd_toStartOf="@id/dialogYesButton"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/dialogMessage" />
-
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/OnlyFontFamily"
-                android:id="@+id/dialogYesButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/dialogMessage"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:background="@drawable/border_green_body"
-                android:gravity="center"
-                android:paddingStart="@dimen/_24ssp"
-                android:paddingEnd="@dimen/_24ssp"
-                android:paddingTop="@dimen/_10ssp"
-                android:paddingBottom="@dimen/_10ssp"
-                android:text="@string/string_accept"
-                android:textColor="@color/colorWhite"
-                android:textSize="@dimen/_13ssp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/dialogNoButton"
-                app:layout_constraintTop_toBottomOf="@id/dialogMessage" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>-->
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -108,14 +30,37 @@
             android:paddingEnd="@dimen/_16sdp"
             android:paddingBottom="@dimen/_26sdp">
 
-            <androidx.appcompat.widget.AppCompatImageView
+            <RelativeLayout
                 android:id="@+id/vncBG"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_no_record"
+                android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent" >
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_no_record"
+                    android:layout_centerInParent="true"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:visibility="@{vm.showNoRecordIcon ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintTop_toTopOf="parent" />
+<!--                (vm.needToShowButtons &amp;&amp; !vm.allVNCTaskCompleted )-->
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/_60sdp"
+                    android:layout_height="@dimen/_60sdp"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/ic_status_completed_big"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:visibility="@{vm.allVNCTaskCompleted? View.VISIBLE : View.GONE}"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </RelativeLayout>
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/dialogMessage"
@@ -164,7 +109,7 @@
                 android:paddingTop="@dimen/_10ssp"
                 android:paddingEnd="@dimen/_24ssp"
                 android:paddingBottom="@dimen/_10ssp"
-                android:text="@string/string_accept"
+                android:text="@string/string_proceed"
                 android:textColor="@color/colorWhite"
                 android:textSize="@dimen/_13ssp"
                 android:visibility="@{vm.needToShowButtons? View.VISIBLE : View.GONE}"
@@ -172,7 +117,19 @@
                 app:layout_constraintStart_toEndOf="@id/dialogNoButton"
                 app:layout_constraintTop_toBottomOf="@id/dialogMessage" />
 
+            <androidx.core.widget.ContentLoadingProgressBar
+                style="?android:attr/progressBarStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:indeterminateTint="@color/colorGreen"
+                android:visibility="@{vm.isLoading}" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </RelativeLayout>
+
 </layout>

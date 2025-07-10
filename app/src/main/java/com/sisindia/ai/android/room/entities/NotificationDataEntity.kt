@@ -50,4 +50,13 @@ data class NotificationDataEntity(
     @SerializedName("createdDateTime")
     var createdDateTime: String = "",
 
+    @SerializedName("EmployeeName")
+    var employeeName: String = "",
+
+    @SerializedName("taskId")
+    var taskId: String = "",
+
+    @SerializedName("siteId")
+    var siteId: String = "",
+
     var isSynced: Boolean = false)

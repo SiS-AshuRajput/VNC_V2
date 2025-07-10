@@ -1,17 +1,27 @@
 package com.sisindia.ai.android.features.videocall
 
 import android.app.Application
+import android.net.Uri
 import android.view.View
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
+import com.droidcommons.preference.Prefs
 import com.sisindia.ai.android.R
 import com.sisindia.ai.android.base.IopsBaseViewModel
 import com.sisindia.ai.android.constants.NavigationConstants
+import com.sisindia.ai.android.constants.PrefConstants
 import com.sisindia.ai.android.room.dao.VirtualNcDao
 import com.sisindia.ai.android.room.entities.AttachmentEntity
+import com.sisindia.ai.android.uimodels.vnc.VNCMetaDataBodyMO
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import timber.log.Timber
+import java.io.File
+import java.util.UUID
 import javax.inject.Inject
 
 /**
@@ -24,7 +34,11 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
 
     val vncQuestion = ObservableField("Welcome!\nNo video call notification has been received from NQC")
     val obsQuestionId = ObservableInt(0)
+    val obsTaskId = ObservableInt(0)
+    val obsSideId = ObservableInt(0)
     val needToShowButtons = ObservableBoolean(false)
+    val allVNCTaskCompleted = ObservableBoolean(false)
+    val showNoRecordIcon = ObservableBoolean(true)
 
     var obsAttachment =
         ObservableField(AttachmentEntity(AttachmentEntity.AttachmentSourceType.VIDEO_CALL))
@@ -33,7 +47,7 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
 
         when (view.id) {
             R.id.dialogNoButton -> {
-                eitherCallRejectedOrDenied()
+                callApiToUpdateQuestionStatus(false, "")
             }
             R.id.dialogYesButton -> {
                 message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA
@@ -42,33 +56,105 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
         }
     }
 
-    fun getQuestionViaId() {
+    fun getQuestionViaId(isFirstCall: Boolean = true) {
         addDisposable(virtualNcDao.fetchVNcQuestion(obsQuestionId.get())
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({ entity ->
                 if (entity != null) {
-                    needToShowButtons.set(true)
+                    showNoRecordIcon.set(false)
+//                    needToShowButtons.set(true)
                     vncQuestion.set(entity.questionName)
+
+                    /*if (!isFirstCall) {
+                        message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA
+                        liveData.postValue(message)
+                    }*/
+
+                    message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA
+                    liveData.postValue(message)
+
                 } else {
-                    vncQuestion.set("Sorry, No question found to answer")
+                    thankYouMessage()
                 }
             }, { throwable: Throwable? ->
                 throwable!!.printStackTrace()
+                thankYouMessage()
             }))
     }
 
-    fun callApiToUpdateQuestionStatus(isCallAccepted: Boolean) {
-        if (isCallAccepted) {
+    fun uploadPhotoToServer() {
 
-        } else {
-            eitherCallRejectedOrDenied()
-        }
+        isLoading.set(View.VISIBLE)
+
+        val file = File(Uri.parse(obsAttachment.get()?.localFilePath!!).path!!)
+//        val requestBody = file.asRequestBody("multipart/form-data".toMediaTypeOrNull())
+        val requestBody = file.asRequestBody("image/jpeg".toMediaTypeOrNull())
+        val fileName = "${UUID.randomUUID()}"
+        Timber.e("FIleName ### : $fileName")
+        val filePart = MultipartBody.Part.createFormData(
+            name = "file",
+            filename = fileName,
+            body = requestBody
+        )
+        addDisposable(coreApi.uploadFile("VirtualNightCheck", fileName, filePart)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe({
+
+                isLoading.set(View.GONE)
+                it.data?.let { url ->
+                    callApiToUpdateQuestionStatus(true, url)
+                }
+            }, { throwable: Throwable? ->
+                throwable?.printStackTrace()
+                isLoading.set(View.GONE)
+            }))
+    }
+
+    fun callApiToUpdateQuestionStatus(isCallAccepted: Boolean, uploadedImagePath: String = "") {
+
+        isLoading.set(View.VISIBLE)
+        val body = VNCMetaDataBodyMO()
+        body.questionId = obsQuestionId.get()
+        body.employeeId = Prefs.getInt(PrefConstants.AREA_INSPECTOR_ID)
+        body.siteId = obsSideId.get()
+        body.taskId = obsTaskId.get()
+        body.isCallReceived = isCallAccepted
+        body.imageURL = uploadedImagePath
+
+        addDisposable(coreApi.updateVNcMetaData(body)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe({
+                isLoading.set(View.GONE)
+                if (isCallAccepted) {
+                    if (it.data != null && it.data.questionId > 0) {
+                        obsQuestionId.set(it.data.questionId)
+                        obsTaskId.set(it.data.taskId)
+                        getQuestionViaId(false)
+                    } else {
+                        thankYouMessage()
+                    }
+                } else {
+                    eitherCallRejectedOrDenied()
+                }
+            }, { throwable: Throwable? ->
+                throwable?.printStackTrace()
+                isLoading.set(View.GONE)
+            }))
     }
 
     private fun eitherCallRejectedOrDenied() {
-        showToast("Call API to update question status")
+        showToast("Thank you for your valuable time")
         message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_REJECT
         liveData.postValue(message)
+    }
+
+    private fun thankYouMessage() {
+        allVNCTaskCompleted.set(true)
+        showNoRecordIcon.set(false)
+        needToShowButtons.set(false)
+        vncQuestion.set("Done\nThank you for your valuable time")
     }
 }

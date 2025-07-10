@@ -114,6 +114,7 @@ class VideoCallActivity : IopsBaseActivity() {
                 result.data?.apply {
                     viewModel.obsAttachment.set(Parcels.unwrap(this.extras!!.getParcelable(
                         AttachmentEntity::class.java.simpleName)))
+                    viewModel.uploadPhotoToServer()
                 }
             }
         }

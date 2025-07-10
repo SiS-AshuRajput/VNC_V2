@@ -1,79 +1,15 @@
 package com.sisindia.ai.android.di.modules;
 
 import com.droidcommons.dagger.qualifier.FragmentScoped;
-import com.sisindia.ai.android.features.addgrievances.GuardGrievanceDetailFragment;
-import com.sisindia.ai.android.features.addgrievances.SelectGuardForAddGrievanceFragment;
-import com.sisindia.ai.android.features.addtask.CreateTaskFragment;
-import com.sisindia.ai.android.features.addtask.SelectTaskFragment;
-import com.sisindia.ai.android.features.ailocation.AILocationFragment;
-import com.sisindia.ai.android.features.akr.AKRFragment;
-import com.sisindia.ai.android.features.akr.details.KitAssignedDistributedFragment;
-import com.sisindia.ai.android.features.akr.details.KitReplaceFragment;
-import com.sisindia.ai.android.features.barracks.inspection.frags.BarrackInspectionHomeFragment;
-import com.sisindia.ai.android.features.barracks.inspection.frags.BarrackMetLandlordFragment;
-import com.sisindia.ai.android.features.barracks.inspection.frags.BarrackOthersFragment;
-import com.sisindia.ai.android.features.barracks.inspection.frags.BarrackSpaceFragment;
-import com.sisindia.ai.android.features.barracks.inspection.frags.BarrackStrengthFragment;
-import com.sisindia.ai.android.features.barracks.listing.BarrackListingFragment;
-import com.sisindia.ai.android.features.billsubmit.sheet.BillChecklistBottomSheet;
-import com.sisindia.ai.android.features.conveyance.ConveyanceFragment;
-import com.sisindia.ai.android.features.conveyance.ConveyanceMonthlyFragment;
-import com.sisindia.ai.android.features.disband.DisbandmentFragment;
 import com.sisindia.ai.android.features.imagecapture.CaptureImageFragmentV2;
 import com.sisindia.ai.android.features.imagecapture.CaptureImageFragmentV3;
+import com.sisindia.ai.android.features.imagecapture.CaptureVideoFragmentV1;
 import com.sisindia.ai.android.features.imagecapture.PreviewImageFragmentV2;
-import com.sisindia.ai.android.features.improvementplans.ImprovementPlansFragment;
-import com.sisindia.ai.android.features.issues.IssueManagementFragment;
-import com.sisindia.ai.android.features.issues.complaints.ComplaintIssueManagementFragment;
-import com.sisindia.ai.android.features.issues.grievance.GrievanceIssueManagementFragment;
-import com.sisindia.ai.android.features.issues.improvementplan.ImprovementPlanIssueManagementFragment;
-import com.sisindia.ai.android.features.kpi.MyKpiFragment;
-import com.sisindia.ai.android.features.livecamera.CaptureImageFragment;
-import com.sisindia.ai.android.features.livecamera.LiveImageRenderFragment;
-import com.sisindia.ai.android.features.loadfactor.LoadFactorVPFragment;
 import com.sisindia.ai.android.features.login.number.LoginMobileNumberFragment;
 import com.sisindia.ai.android.features.login.otp.EnterOtpFragment;
-import com.sisindia.ai.android.features.mask.MaskDistributionFragment;
 import com.sisindia.ai.android.features.nudges.NudgesDashboardFragment;
-import com.sisindia.ai.android.features.performance.PerformanceFragment;
-import com.sisindia.ai.android.features.performance.frags.IncentiveFragment;
-import com.sisindia.ai.android.features.performance.frags.PerformanceEffortsFragment;
-import com.sisindia.ai.android.features.performance.frags.PerformanceResultsFragment;
-import com.sisindia.ai.android.features.performance.frags.SiteTaskSummaryFragment;
-import com.sisindia.ai.android.features.poa.PlansOfActionFragment;
-import com.sisindia.ai.android.features.predashboard.EffortsFragment;
-import com.sisindia.ai.android.features.predashboard.PreDashboardFragment;
-import com.sisindia.ai.android.features.predashboard.ResultsFragment;
-import com.sisindia.ai.android.features.recruitment.RecruitmentFragment;
-import com.sisindia.ai.android.features.reviewinformation.ReviewInformationComplaintFragment;
-import com.sisindia.ai.android.features.reviewinformation.ReviewInformationGrievanceFragment;
-import com.sisindia.ai.android.features.rota.RotaFragment;
-import com.sisindia.ai.android.features.rotacompliance.ComplianceDayWeekMonthFragment;
-import com.sisindia.ai.android.features.sales.SalesReferenceFragment;
 import com.sisindia.ai.android.features.selfie.SelfiePreviewFragmentV2;
-import com.sisindia.ai.android.features.selfservice.SelfServiceFragment;
 import com.sisindia.ai.android.features.splash.SplashFragment;
-import com.sisindia.ai.android.features.sync.ManualSyncFragment;
-import com.sisindia.ai.android.features.taskcheck.clienthandshake.frags.ClientFeedbackFragment;
-import com.sisindia.ai.android.features.taskcheck.clienthandshake.frags.ClientHandShakeAddComplaintFragment;
-import com.sisindia.ai.android.features.taskcheck.clienthandshake.frags.ClientHandshakeFragment;
-import com.sisindia.ai.android.features.taskcheck.clienthandshake.frags.SummaryOfHandshakeFragment;
-import com.sisindia.ai.android.features.taskcheck.postcheck.guardcheck.available.GuardAvailableFragment;
-import com.sisindia.ai.android.features.taskcheck.postcheck.guardcheck.notavailable.GuardNotAvailableFragment;
-import com.sisindia.ai.android.features.taskcheck.postcheck.photoevaluation.GuardPhotoEvaluationResultFragment;
-import com.sisindia.ai.android.features.taskcheck.postcheck.postguardscan.GuardScanSuccessFragment;
-import com.sisindia.ai.android.features.taskcheck.postcheck.rewardfine.GuardAddRewardFineFragment;
-import com.sisindia.ai.android.features.taskcheck.postcheck.signature.AddSignatureFragment;
-import com.sisindia.ai.android.features.timline.TimeLineFragment;
-import com.sisindia.ai.android.features.timline.TodayTimeLineFragment;
-import com.sisindia.ai.android.features.timline.YesterDayTimeLineFragment;
-import com.sisindia.ai.android.features.uar.UnitAtRiskFragment;
-import com.sisindia.ai.android.features.units.DashBoardUnitsFragment;
-import com.sisindia.ai.android.features.units.details.general.UnitGeneralFragment;
-import com.sisindia.ai.android.features.units.details.posts.UnitPostsFragment;
-import com.sisindia.ai.android.features.units.details.strength.UnitStrengthFragment;
-import com.sisindia.ai.android.features.units.sheet.AddEquipmentBottomSheet;
-import com.sisindia.ai.android.features.webviews.EventsFragment;
 
 import dagger.Module;
 import dagger.android.ContributesAndroidInjector;
@@ -95,7 +31,11 @@ public abstract class FragmentBindingModule {
 
     @ContributesAndroidInjector
     @FragmentScoped
-    abstract RotaFragment bindDashBoardRotaFragment();
+    abstract CaptureVideoFragmentV1 bindVideoFragV1();
+
+    /*@ContributesAndroidInjector
+    @FragmentScoped
+    abstract RotaFragment bindDashBoardRotaFragment();*/
 
     /*@ContributesAndroidInjector
     @FragmentScoped

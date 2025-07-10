@@ -2,6 +2,7 @@ package com.sisindia.ai.android.di.components;
 
 import com.sisindia.ai.android.features.dashboard.DashBoardViewModel;
 import com.sisindia.ai.android.features.imagecapture.CaptureImageViewModel;
+import com.sisindia.ai.android.features.imagecapture.CaptureVideoViewModel;
 import com.sisindia.ai.android.features.login.number.LoginMobileNumberViewModel;
 import com.sisindia.ai.android.features.login.otp.EnterOtpViewModel;
 import com.sisindia.ai.android.features.nudges.NudgesDynamicViewModel;
@@ -10,7 +11,6 @@ import com.sisindia.ai.android.features.onboard.OnBoardViewModel;
 import com.sisindia.ai.android.features.predashboard.PreDashboardViewModel;
 import com.sisindia.ai.android.features.rota.RotaViewModel;
 import com.sisindia.ai.android.features.splash.SplashViewModel;
-import com.sisindia.ai.android.features.units.DashBoardUnitsViewModel;
 import com.sisindia.ai.android.features.videocall.VideoCallViewModel;
 
 import org.jetbrains.annotations.NotNull;
@@ -30,11 +30,13 @@ public interface ViewModelSubComponent {
 
     @NotNull EnterOtpViewModel enterOtpViewModel();
 
-    @NotNull RotaViewModel dashBoardRotaViewModel();
+    @NotNull CaptureVideoViewModel captureVideoVM();
 
-    @NotNull DashBoardUnitsViewModel dashBoardUnitsViewModel();
+//    @NotNull RotaViewModel dashBoardRotaViewModel();
 
-    @NotNull PreDashboardViewModel preDashboardViewModel();
+//    @NotNull DashBoardUnitsViewModel dashBoardUnitsViewModel();
+
+//    @NotNull PreDashboardViewModel preDashboardViewModel();
 
 /*
     @NotNull EffortsViewModel effortsViewModel();

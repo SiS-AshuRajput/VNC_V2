@@ -70,16 +70,20 @@
 
         <activity
             android:name=".features.videocall.VideoCallActivity"
-            android:theme="@style/TransparentActivityTheme"/>
-<!--        android:theme="@style/TransparentActivityTheme"-->
+            android:theme="@style/TransparentActivityTheme" />
 
         <activity
-            android:name=".features.dashboard.DashBoardActivity"
+            android:name=".features.videocall.VideoCallActivityV2"
             android:theme="@style/AppTheme" />
+        <!--        android:theme="@style/TransparentActivityTheme"-->
 
-        <activity
-            android:name=".features.dashboard.GenericDashboardActivity"
-            android:theme="@style/AppTheme" />
+        <!-- <activity
+             android:name=".features.dashboard.DashBoardActivity"
+             android:theme="@style/AppTheme" />
+
+         <activity
+             android:name=".features.dashboard.GenericDashboardActivity"
+             android:theme="@style/AppTheme" />-->
 
         <!--<activity
             android:name=".features.taskcheck.postcheck.summary.GuardSummaryActivity"
@@ -183,9 +187,9 @@
             android:theme="@style/OnBoardTheme"
             android:windowSoftInputMode="adjustResize" />-->
 
-        <activity
-            android:name=".mlcore.ScanQRActivity"
-            android:theme="@style/ActivityTheme" />
+        <!-- <activity
+             android:name=".mlcore.ScanQRActivity"
+             android:theme="@style/ActivityTheme" />-->
 
         <!--<activity
             android:name=".features.addkitrequest.AddKitRequestActivity"
@@ -304,12 +308,12 @@
             android:name=".services.GeoLocationService"
             android:foregroundServiceType="location" />-->
 
-        <service
-            android:name=".services.LocalDBInitService"
-            android:exported="false" />
+        <!--  <service
+              android:name=".services.LocalDBInitService"
+              android:exported="false" />-->
 
         <!--        ADDING THIS INTENT SERVICE FOR ACTIVITY DETECTION-->
-        <service android:name=".services.DetectedActivitiesIntentService" />
+        <!--        <service android:name=".services.DetectedActivitiesIntentService" />-->
 
         <receiver
             android:name=".receivers.OtpSmsReceiver"
@@ -319,7 +323,7 @@
             </intent-filter>
         </receiver>
 
-        <receiver
+        <!--<receiver
             android:name=".receivers.MySISReceiver"
             android:enabled="true"
             android:exported="true"
@@ -327,7 +331,7 @@
             <intent-filter>
                 <action android:name="com.sisindia.ai.android.dev.mysisrota" />
             </intent-filter>
-        </receiver>
+        </receiver>-->
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
@@ -335,14 +339,11 @@
         <!--            android:value="AIzaSyAUBAQyRR7NLipQMI5852Y61c3JXRBcvMs" /> {Current latest}-->
         <!--            android:value="AIzaSyAfY7mI0Cg9iDNArtIUjhIeDz0CpxZG3oE" /> {Previous : Jafar}-->
 
-        <receiver
+        <!--<receiver
             android:name=".receivers.ActivityTransitionReceiver"
             android:exported="false"
             android:permission="com.google.android.gms.permission.ACTIVITY_RECOGNITION">
-            <!--<intent-filter>
-                <action android:name="com.sisindia.ai.android.ACTION_PROCESS_ACTIVITY_TRANSITIONS" />
-            </intent-filter>-->
-        </receiver>
+        </receiver>-->
 
         <!--<meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
@@ -352,7 +353,9 @@
             android:resource="@color/colorAccent" />-->
 
 
-        <receiver android:name=".receivers.CallActionReceiver" android:exported="true"
+        <receiver
+            android:name=".receivers.CallActionReceiver"
+            android:exported="true"
             tools:ignore="ExportedReceiver" />
 
         <meta-data
@@ -370,7 +373,7 @@
         <!--<service
             android:name=".firebase.CallNotificationService"
             android:exported="false"/>-->
-<!--        android:foregroundServiceType="mediaPlayback"-->
+        <!--        android:foregroundServiceType="mediaPlayback"-->
 
         <provider
             android:name="androidx.core.content.FileProvider"

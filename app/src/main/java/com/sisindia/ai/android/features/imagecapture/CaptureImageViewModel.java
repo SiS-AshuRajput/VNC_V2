@@ -2,9 +2,7 @@ package com.sisindia.ai.android.features.imagecapture;
 
 import android.app.Application;
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.net.Uri;
-import android.provider.MediaStore;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -24,18 +22,15 @@ import com.sisindia.ai.android.utils.FileUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
-import java.io.IOException;
-import java.util.Objects;
 
 import javax.inject.Inject;
-
-import timber.log.Timber;
 
 public class CaptureImageViewModel extends IopsBaseViewModel {
 
     public ObservableField<AttachmentEntity> itemObs = new ObservableField<>(new AttachmentEntity());
     public ObservableInt selfieLoader = new ObservableInt(View.GONE);
     public ObservableBoolean isFakeGuard = new ObservableBoolean(false);
+    public ObservableField<String> obsVNCQuestion = new ObservableField<>("");
 
     @Inject
     public CaptureImageViewModel(@NonNull Application application) {

@@ -1,6 +1,5 @@
 package com.sisindia.ai.android.firebase;
 
-import android.annotation.SuppressLint;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -19,7 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 
 import com.sisindia.ai.android.R;
-import com.sisindia.ai.android.features.videocall.VideoCallActivity;
+import com.sisindia.ai.android.features.videocall.VideoCallActivityV2;
 import com.sisindia.ai.android.receivers.CallActionReceiver;
 
 public class CallNotificationService extends Service {
@@ -97,7 +96,8 @@ public class CallNotificationService extends Service {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         // This intent opens your activity when user taps notification or Accept button
-        Intent fullScreenIntent = new Intent(this, VideoCallActivity.class);
+//        Intent fullScreenIntent = new Intent(this, VideoCallActivity.class);
+        Intent fullScreenIntent = new Intent(this, VideoCallActivityV2.class);
         fullScreenIntent.putExtra("CALL_ID", id);
         fullScreenIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
