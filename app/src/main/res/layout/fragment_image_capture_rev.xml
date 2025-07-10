@@ -34,18 +34,6 @@
             tools:ignore="ContentDescription,RelativeOverlap" />
 
         <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/ivSwitchLens"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginEnd="@dimen/_10sdp"
-            android:layout_marginBottom="@dimen/_17sdp"
-            android:padding="@dimen/_10sdp"
-            android:visibility="gone"
-            app:srcCompat="@drawable/ic_switch_camera" />
-
-        <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ivSelfieTimer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -85,23 +73,17 @@
             android:tint="@color/colorWhite"
             app:srcCompat="@drawable/ic_flash_off" />
 
-        <!--<RelativeLayout
-            android:id="@+id/rlCaptureImage"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_74sdp"
-            android:layout_alignParentBottom="true">
-&lt;!&ndash;            android:background="@color/textColorWhite_100"&ndash;&gt;
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivSwitchLens"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_below="@+id/ivFlash"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:padding="@dimen/_10sdp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_switch_camera" />
 
-            <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/fabCapture"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                app:backgroundTint="@color/colorLightRed"
-                app:srcCompat="@drawable/ic_photo_camera"
-                app:tint="@color/colorWhite" />
-
-        </RelativeLayout>-->
 
     </RelativeLayout>
 

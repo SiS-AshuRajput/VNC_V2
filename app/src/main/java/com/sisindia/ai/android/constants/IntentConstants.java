@@ -67,4 +67,6 @@ public interface IntentConstants {
     String IS_CALL_ACCEPTED = "IS_CALL_ACCEPTED";
     String NOTIFICATION_ID = "NotificationId";
     String QUESTION_MASTER_ID = "QuestionMasterId";
+    String VIDEO_CALL_TASK_ID = "VideoCallTaskId";
+    String VIDEO_CALL_SITE_ID = "VideoCallSiteId";
 }

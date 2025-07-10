@@ -866,5 +866,6 @@
     <string name="string_decline">Decline</string>
 <!--    <string name="string_video_call_msg">NQC आपसे कॉल पर जुड़ना चाहता है कृपया वीडियो कॉल स्वीकार करें</string>-->
     <string name="string_welcome_msg">Welcome!\nNo video call notification has been received from NQC</string>
+    <string name="string_proceed">Proceed</string>
 
 </resources>

@@ -3,6 +3,8 @@ package com.sisindia.ai.android.firebase;
 import static com.sisindia.ai.android.constants.IntentConstants.IS_CALL_ACCEPTED;
 import static com.sisindia.ai.android.constants.IntentConstants.NOTIFICATION_ID;
 import static com.sisindia.ai.android.constants.IntentConstants.QUESTION_MASTER_ID;
+import static com.sisindia.ai.android.constants.IntentConstants.VIDEO_CALL_SITE_ID;
+import static com.sisindia.ai.android.constants.IntentConstants.VIDEO_CALL_TASK_ID;
 import static com.sisindia.ai.android.constants.PrefConstants.FCM_TOKEN;
 
 import android.annotation.SuppressLint;
@@ -32,7 +34,7 @@ import com.sisindia.ai.android.features.dashboard.DashBoardActivity;
 import com.sisindia.ai.android.features.notification.CustomWebPage;
 import com.sisindia.ai.android.features.nudges.NudgesDynamicActivity;
 import com.sisindia.ai.android.features.splash.SplashFragment;
-import com.sisindia.ai.android.features.videocall.VideoCallActivity;
+import com.sisindia.ai.android.features.videocall.VideoCallActivityV2;
 import com.sisindia.ai.android.room.dao.NotificationsDao;
 import com.sisindia.ai.android.room.entities.NotificationDataEntity;
 
@@ -109,7 +111,7 @@ public class IopsMessagingService extends FirebaseMessagingService {
                     handleSilentNotification(model);
                 } else if (Integer.parseInt(model.getMode()) == NotificationMode.VIDEO_CALL.getMode()) {
                     showIncomingCallNotification(this, model.getNotificationId(), model.getMessage(),
-                            model.getNotificationMasterId());
+                            model.getNotificationMasterId(), model.getTaskId(), model.getSiteId());
                 }
                 insertNotificationToDB(model);
             }
@@ -189,11 +191,6 @@ public class IopsMessagingService extends FirebaseMessagingService {
                     intent = new Intent(this, NudgesDynamicActivity.class)
                             .putExtra(IntentConstants.DYNAMIC_FORM_ID, notificationMO.getNotificationId());
                     break;
-                /*case "VIDEO_CALL":
-                    intent = new Intent(this, VideoCallActivity.class)
-                            .putExtra(VIDEO_SERVER_URL, notificationMO.getVideoUrl())
-                            .putExtra(MEETING_ROOM, notificationMO.getMeetingRoom());
-                    break;*/
                 default:
                     intent = new Intent(this, SplashFragment.class);
                     break;
@@ -337,17 +334,21 @@ public class IopsMessagingService extends FirebaseMessagingService {
         manager.notify(notificationId, builder.build());
     }*/
 
-    private void showIncomingCallNotification(Context context, String id, String title, String masterId) {
+    private void showIncomingCallNotification(Context context, String id, String title, String masterId, String taskId, String siteId) {
 
-        Intent acceptIntent = new Intent(this, VideoCallActivity.class)
+        Intent acceptIntent = new Intent(this, VideoCallActivityV2.class)
                 .putExtra(IS_CALL_ACCEPTED, true)
                 .putExtra(QUESTION_MASTER_ID, masterId)
+                .putExtra(VIDEO_CALL_TASK_ID, taskId)
+                .putExtra(VIDEO_CALL_SITE_ID, siteId)
                 .putExtra(NOTIFICATION_ID, id);
         acceptIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
-        Intent rejectIntent = new Intent(this, VideoCallActivity.class)
+        Intent rejectIntent = new Intent(this, VideoCallActivityV2.class)
                 .putExtra(IS_CALL_ACCEPTED, false)
                 .putExtra(QUESTION_MASTER_ID, masterId)
+                .putExtra(VIDEO_CALL_TASK_ID, taskId)
+                .putExtra(VIDEO_CALL_SITE_ID, siteId)
                 .putExtra(NOTIFICATION_ID, id);
         rejectIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
@@ -357,9 +358,11 @@ public class IopsMessagingService extends FirebaseMessagingService {
         PendingIntent rejectPendingIntent = PendingIntent.getActivity(
                 this, 2, rejectIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        Intent fullScreenIntent = new Intent(context, VideoCallActivity.class)
+        Intent fullScreenIntent = new Intent(context, VideoCallActivityV2.class)
                 .putExtra(IS_CALL_ACCEPTED, true)
                 .putExtra(QUESTION_MASTER_ID, masterId)
+                .putExtra(VIDEO_CALL_TASK_ID, taskId)
+                .putExtra(VIDEO_CALL_SITE_ID, siteId)
                 .putExtra(NOTIFICATION_ID, id);
 
         fullScreenIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

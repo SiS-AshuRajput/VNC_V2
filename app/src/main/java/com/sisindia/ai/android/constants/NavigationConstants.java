@@ -249,4 +249,5 @@ public interface NavigationConstants {
     int OPEN_DYNAMIC_NUDGE_SCREEN = 244;
     int OPEN_VIRTUAL_NC_TASK_CAMERA = 245;
     int OPEN_VIRTUAL_NC_TASK_REJECT = 246;
+    int START_AUTO_CAPTURE_TIMER = 247;
 }

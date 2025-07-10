@@ -62,15 +62,21 @@ import com.sisindia.ai.android.uimodels.attachments.SelfieAttachmentMetadata;
 import com.sisindia.ai.android.uimodels.barracks.BarrackUpdateBodyMO;
 import com.sisindia.ai.android.uimodels.nudges.PendingNudgesResponseMO;
 import com.sisindia.ai.android.uimodels.tasks.ClientDetailsResponseMO;
+import com.sisindia.ai.android.uimodels.vnc.VNCMetaDataBodyMO;
+import com.sisindia.ai.android.uimodels.vnc.VNCMetaDataResponseMO;
+import com.sisindia.ai.android.uimodels.vnc.VirtualNcFileResponseMO;
 import com.sisindia.ai.android.uimodels.vnc.VirtualNcResponseMO;
 
 import java.util.List;
 
 import io.reactivex.Single;
+import okhttp3.MultipartBody;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
+import retrofit2.http.Multipart;
 import retrofit2.http.POST;
+import retrofit2.http.Part;
 import retrofit2.http.Query;
 
 public interface CoreApi {
@@ -141,6 +147,8 @@ public interface CoreApi {
     String UPDATE_NUDGE_RESPONSE = "api/NudgeNotification/UpdatedResponse";
     String GET_PENDING_NUDGES = "api/NudgeNotification/GetNudgeNotificationResponses";
     String GET_VIRTUAL_NC_QUESTION = "api/SiteTask/GetVirtualNCQuestion";
+    String UPLOAD_VNC_FILE = "api/BlobImage/UploadImageVNC";
+    String UPDATE_VNC_META_DATA = "api/SiteTask/AddVirtualNCResponse";
 
     @POST(UPDATE_DEVICE_INFO)
     Single<JsonObject> updateDeviceInfo(@Body DeviceInfo item);
@@ -387,4 +395,14 @@ public interface CoreApi {
 
     @GET(GET_VIRTUAL_NC_QUESTION)
     Single<VirtualNcResponseMO> getVirtualNCQuestion();
+
+    @Multipart
+    @POST(UPLOAD_VNC_FILE)
+    Single<VirtualNcFileResponseMO> uploadFile(@Query("folderName") String folderName,
+                                               @Query("fileName") String fileName,
+                                               @Part MultipartBody.Part filePart);
+
+    @POST(UPDATE_VNC_META_DATA)
+    Single<VNCMetaDataResponseMO> updateVNcMetaData(@Body VNCMetaDataBodyMO body);
+
 }

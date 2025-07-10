@@ -28,19 +28,16 @@ import com.google.android.gms.location.LocationSettingsRequest;
 import com.google.android.gms.location.LocationSettingsResponse;
 import com.sisindia.ai.android.R;
 import com.sisindia.ai.android.base.IopsBaseActivity;
-import com.sisindia.ai.android.commons.GroupCompany;
 import com.sisindia.ai.android.commons.YesNoDialogFragment;
 import com.sisindia.ai.android.constants.IntentConstants;
 import com.sisindia.ai.android.constants.IntentRequestCodes;
 import com.sisindia.ai.android.constants.PrefConstants;
 import com.sisindia.ai.android.databinding.ActivityOnboardBinding;
-import com.sisindia.ai.android.features.dashboard.DashBoardActivity;
-import com.sisindia.ai.android.features.dashboard.GenericDashboardActivity;
 import com.sisindia.ai.android.features.login.number.LoginMobileNumberFragment;
 import com.sisindia.ai.android.features.login.otp.EnterOtpFragment;
 import com.sisindia.ai.android.features.splash.SplashFragment;
 import com.sisindia.ai.android.features.uar.dialog.DialogListener;
-import com.sisindia.ai.android.features.videocall.VideoCallActivity;
+import com.sisindia.ai.android.features.videocall.VideoCallActivityV2;
 
 import io.nlopez.smartlocation.SmartLocation;
 import io.nlopez.smartlocation.location.config.LocationAccuracy;
@@ -149,8 +146,6 @@ public class OnBoardActivity extends IopsBaseActivity {
     }
 
     private void openSplashFragment() {
-//        this.finish();
-//        startActivity(new Intent(this, VideoCallActivity.class));
         loadFragment(R.id.flOnBoard, SplashFragment.newInstance(), FRAGMENT_REPLACE, false);
     }
 
@@ -169,8 +164,8 @@ public class OnBoardActivity extends IopsBaseActivity {
         else
             startActivity(DashBoardActivity.newIntent(this));*/
 
-        startActivity(new Intent(this, VideoCallActivity.class)
-                .putExtra(IntentConstants.IS_COMING_AFTER_LOGIN,true));
+        startActivity(new Intent(this, VideoCallActivityV2.class)
+                .putExtra(IntentConstants.IS_COMING_AFTER_LOGIN, true));
         finish();
     }
 

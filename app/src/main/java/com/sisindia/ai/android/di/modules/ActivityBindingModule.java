@@ -12,11 +12,9 @@ import com.sisindia.ai.android.features.nudges.NudgesDynamicActivity;
 import com.sisindia.ai.android.features.onboard.IntroActivity;
 import com.sisindia.ai.android.features.onboard.OnBoardActivity;
 import com.sisindia.ai.android.features.register.DocumentCaptureActivity;
-import com.sisindia.ai.android.features.reviewinformation.ReviewInformationActivity;
-import com.sisindia.ai.android.features.rotacompliance.RotaComplianceActivity;
 import com.sisindia.ai.android.features.selfie.DutyOnOffSelfie;
-import com.sisindia.ai.android.features.units.registermap.MapRegistersActivity;
 import com.sisindia.ai.android.features.videocall.VideoCallActivity;
+import com.sisindia.ai.android.features.videocall.VideoCallActivityV2;
 
 import dagger.Binds;
 import dagger.Module;
@@ -184,9 +182,9 @@ public abstract class ActivityBindingModule {
     @ContributesAndroidInjector
     abstract CaptureImageActivityV2 bindCaptureImageActivityV2();
 
-    @ActivityScoped
+    /*@ActivityScoped
     @ContributesAndroidInjector
-    abstract RotaComplianceActivity bindRotaComplianceActivity();
+    abstract RotaComplianceActivity bindRotaComplianceActivity();*/
 
    /* @ActivityScoped
     @ContributesAndroidInjector
@@ -196,9 +194,9 @@ public abstract class ActivityBindingModule {
     @ContributesAndroidInjector
     abstract BillSubmissionCardsActivity bindBillSubCardsActivity();*/
 
-    @ActivityScoped
+    /*@ActivityScoped
     @ContributesAndroidInjector
-    abstract MapRegistersActivity bindMapRegistersActivity();
+    abstract MapRegistersActivity bindMapRegistersActivity();*/
 
     @ActivityScoped
     @ContributesAndroidInjector
@@ -236,6 +234,10 @@ public abstract class ActivityBindingModule {
     @ActivityScoped
     @ContributesAndroidInjector
     abstract VideoCallActivity bindVideoCall();
+
+    @ActivityScoped
+    @ContributesAndroidInjector
+    abstract VideoCallActivityV2 bindVideoCallV2();
 
     @Binds
     abstract Application bindApplication(IopsApplication application);

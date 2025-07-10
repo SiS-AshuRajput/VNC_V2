@@ -6,7 +6,7 @@
         <stroke
             android:width="@dimen/_1sdp"
             android:color="@color/boxOutLineColor" />
-        <corners android:radius="@dimen/_8sdp" />
+        <corners android:radius="@dimen/_10sdp" />
     </shape>
 
 </inset>
