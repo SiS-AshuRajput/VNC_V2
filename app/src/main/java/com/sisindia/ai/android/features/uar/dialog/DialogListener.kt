@@ -9,4 +9,6 @@ interface DialogListener {
     fun onViewAllPOAClick()
     fun onYesButtonClicked()
     fun onNoButtonClicked()
+    fun onHindiButtonClicked() {}
+    fun onEnglishButtonClicked() {}
 }

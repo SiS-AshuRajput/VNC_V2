@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.Context
 import android.net.Uri
 import android.view.View
-import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import com.droidcommons.preference.Prefs
@@ -30,7 +29,8 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
 
     val itemObs = ObservableField(AttachmentEntity())
     val selfieLoader = ObservableInt(View.GONE)
-    val isFakeGuard = ObservableBoolean(false)
+
+    //    val isFakeGuard = ObservableBoolean(false)
     val obsVNCQuestion = ObservableField("")
     val obsTaskId = ObservableInt(0)
     val obsSideId = ObservableInt(0)
@@ -80,7 +80,7 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({ entity ->
                 if (entity != null) {
-                    obsVNCQuestion.set(entity.questionName)
+                    obsVNCQuestion.set(entity.questionEnglish)
                     message.what = NavigationConstants.START_AUTO_CAPTURE_TIMER
                     liveData.postValue(message)
                     /*if (!isFirstCall) {
@@ -171,7 +171,9 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
 //        vncQuestion.set("Done\nThank you for your valuable time")
 
         showToast("Done:) Thank you for your valuable time")
-        message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_REJECT
+//        message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_REJECT
+        obsVNCQuestion.set("ThankYou")
+        message.what = NavigationConstants.SAY_THANK_YOU
         liveData.postValue(message)
     }
 
@@ -208,7 +210,7 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
         }
     }*/
 
-    fun onConfirmClick(view: View) {
+    /*fun onConfirmClick(view: View) {
         val item = itemObs.get()
         if (item == null) {
             showToast("Error in image capture")
@@ -223,5 +225,5 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
     fun onRetakeClick(view: View) {
         message.what = NavigationConstants.ON_IMAGE_RETAKE_V2
         liveData.postValue(message)
-    }
+    }*/
 }

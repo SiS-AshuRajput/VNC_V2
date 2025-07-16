@@ -88,7 +88,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="@string/string_please_wait"
+            android:text="@string/string_please_wait_validating"
             android:layout_below="@id/videoProgressBar"
             android:layout_marginTop="@dimen/_2sdp"
             android:visibility="@{vm.selfieLoader}"

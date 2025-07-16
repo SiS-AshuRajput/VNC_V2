@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -17,6 +18,18 @@
         android:layout_height="match_parent"
         android:background="@android:color/transparent"
         android:gravity="center">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/vncQuesRefreshIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:drawableStart="@drawable/ic_refresh_black"
+            android:drawablePadding="@dimen/_6sdp"
+            android:onClick="@{vm::onViewClicks}"
+            android:padding="@dimen/_12sdp"
+            android:textColor="@color/textColorBlackBold"
+            tools:ignore="RelativeOverlap" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

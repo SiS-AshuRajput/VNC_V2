@@ -1,20 +1,30 @@
 package com.sisindia.ai.android.features.imagecapture
 
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.hardware.display.DisplayManager
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Message
+import android.speech.tts.TextToSpeech
 import android.util.DisplayMetrics
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.camera.core.*
+import android.widget.Toast
+import androidx.camera.core.AspectRatio
+import androidx.camera.core.Camera
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import com.sisindia.ai.android.R
 import com.sisindia.ai.android.base.IopsBaseFragment
 import com.sisindia.ai.android.constants.IntentConstants.QUESTION_MASTER_ID
@@ -29,10 +39,12 @@ import id.zelory.compressor.constraint.default
 import id.zelory.compressor.constraint.destination
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.parceler.Parcels
 import timber.log.Timber
 import java.io.File
+import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
@@ -54,6 +66,9 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
     //    private var isSelfieRequested = false
     private var isComingFirstTime = true
     private lateinit var selfieTimer: CountDownTimer
+
+    private var tts: TextToSpeech? = null
+    private var isTtsInitialized = false  // Flag to check if TTS is ready
 
     override fun getLayoutResource(): Int = R.layout.fragment_capture_video
 
@@ -132,14 +147,8 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
         requireContext().getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
     }
 
-    /** Blocking camera operations are performed using this executor */
     private val cameraExecutor = Executors.newSingleThreadExecutor()
 
-    /**
-     * We need a display listener for orientation changes that do not trigger a configuration
-     * change, for example if we choose to override commonMasterData change in manifest or for 180-degree
-     * orientation changes.
-     */
     private val displayListener = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(displayId: Int) = Unit
         override fun onDisplayRemoved(displayId: Int) = Unit
@@ -155,7 +164,18 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
     override fun initViewState() {
         liveData.observe(this) { message: Message ->
             when (message.what) {
-                NavigationConstants.START_AUTO_CAPTURE_TIMER -> initSelfieTimer()
+                NavigationConstants.START_AUTO_CAPTURE_TIMER -> {
+                    speakText()
+                    initSelfieTimer()
+                }
+                NavigationConstants.SAY_THANK_YOU -> {
+                    speakText()
+                    lifecycleScope.launch {
+                        delay(1500)
+                        message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_REJECT
+                        liveData.postValue(message)
+                    }
+                }
             }
         }
     }
@@ -170,6 +190,27 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
             if (binding.viewFinder.display != null) displayId = binding.viewFinder.display.displayId
             updateCameraUi()
             bindCameraUseCases()
+        }
+
+        tts = TextToSpeech(activity) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+//                val result = tts?.setLanguage(Locale.US)
+                val result = tts?.setLanguage(Locale.ENGLISH)
+//                speakText(englishResponse, Locale.ENGLISH)
+                // speakText(hindiResponse, Locale("hi", "IN"))
+
+                if (result != TextToSpeech.LANG_MISSING_DATA &&
+                    result != TextToSpeech.LANG_NOT_SUPPORTED) {
+                    isTtsInitialized = true
+
+                    speakText()
+
+                    if (isComingFirstTime) {
+                        isComingFirstTime = false
+                        initSelfieTimer()
+                    }
+                }
+            }
         }
     }
 
@@ -233,17 +274,6 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
         }, ContextCompat.getMainExecutor(requireContext()))
     }
 
-    /**
-     *  [androidx.camera.core.ImageAnalysisConfig] requires enum value of
-     *  [androidx.camera.core.AspectRatio]. Currently it has values of 4:3 & 16:9.
-     *
-     *  Detecting the most suitable ratio for dimensions provided in @params by counting absolute
-     *  of preview ratio to one of the provided values.
-     *
-     *  @param width - preview width
-     *  @param height - preview height
-     *  @return suitable aspect ratio
-     */
     private fun aspectRatio(width: Int, height: Int): Int {
         val previewRatio = max(width, height).toDouble() / min(width, height)
         if (abs(previewRatio - RATIO_4_3_VALUE) <= abs(previewRatio - RATIO_16_9_VALUE)) {
@@ -254,11 +284,6 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
 
     /** Method used to re-draw the camera UI controls, called every time configuration changes. */
     private fun updateCameraUi() {
-
-        if (isComingFirstTime) {
-            isComingFirstTime = false
-            initSelfieTimer()
-        }
 
         /*if (isSelfieRequested) {
             binding.ivSwitchLens.visibility = View.VISIBLE
@@ -400,10 +425,32 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
         }
     }
 
+    private fun speakText() {
+        if (!isTtsInitialized) {
+            Toast.makeText(activity, "TTS not ready", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+//        speakText(englishResponse, Locale.ENGLISH)
+//         speakText(hindiResponse, Locale("hi", "IN"))
+
+        val result = tts?.setLanguage(Locale.ENGLISH)
+        if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+            Toast.makeText(activity, "Language not supported or missing data", Toast.LENGTH_SHORT).show()
+            // Optionally prompt user to install language data
+            val intent = Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)
+            startActivity(intent)
+        } else {
+            tts?.speak(viewModel.obsVNCQuestion.get(), TextToSpeech.QUEUE_FLUSH, null, null)
+        }
+    }
+
     override fun onDestroyView() {
-        super.onDestroyView()
+        tts?.stop()
+        tts?.shutdown()
         cameraExecutor.shutdown()
         displayManager.unregisterDisplayListener(displayListener)
+        super.onDestroyView()
     }
 
 }

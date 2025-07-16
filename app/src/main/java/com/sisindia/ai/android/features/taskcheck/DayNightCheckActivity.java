@@ -139,6 +139,14 @@ public class DayNightCheckActivity extends IopsBaseActivity {
             fragment.setCancelable(false);
             fragment.initDialogListener(new DialogListener() {
                 @Override
+                public void onEnglishButtonClicked() {
+                }
+
+                @Override
+                public void onHindiButtonClicked() {
+                }
+
+                @Override
                 public void onCrossButtonClick() {
                     fragment.dismissAllowingStateLoss();
                 }

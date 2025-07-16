@@ -3,6 +3,7 @@ package com.sisindia.ai.android.features.videocall
 import android.os.Message
 import androidx.core.app.NotificationManagerCompat
 import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.FragmentManager
 import com.droidcommons.base.BaseActivity
 import com.droidcommons.preference.Prefs
 import com.sisindia.ai.android.R
@@ -106,7 +107,11 @@ class VideoCallActivityV2 : IopsBaseActivity() {
 //                NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA -> openCamera()
                 NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA -> openCameraForVideoNightCheck()
                 NavigationConstants.ON_SELFIE_IMAGE_CAPTURED_V2 -> viewModel.uploadPhotoToServer()
-                NavigationConstants.OPEN_VIRTUAL_NC_TASK_REJECT -> finish()
+                NavigationConstants.OPEN_VIRTUAL_NC_TASK_REJECT -> {
+                    supportFragmentManager.popBackStackImmediate(null,
+                        FragmentManager.POP_BACK_STACK_INCLUSIVE)
+                    finish()
+                }
             }
         }
     }

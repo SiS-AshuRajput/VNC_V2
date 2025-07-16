@@ -812,6 +812,7 @@
     <string name="string_add_mask_distribution">Add Mask Distribution</string>
     <string name="string_guard_id_name">Guard Id/GuardName</string>
     <string name="string_please_wait">Please wait....</string>
+    <string name="string_please_wait_validating">Please wait validating....</string>
     <string name="string_approved_on">"Approved On : "</string>
     <string name="string_server_error">Internal server error from API</string>
     <string name="string_no_internet">Internet not available, please try again..</string>
@@ -867,5 +868,12 @@
 <!--    <string name="string_video_call_msg">NQC आपसे कॉल पर जुड़ना चाहता है कृपया वीडियो कॉल स्वीकार करें</string>-->
     <string name="string_welcome_msg">Welcome!\nNo video call notification has been received from NQC</string>
     <string name="string_proceed">Proceed</string>
+    <string name="national_quality_center">National Quality Center</string>
+    <string name="string_calling">Calling....</string>
+    <string name="string_call_declined">Call Declined</string>
+    <string name="string_call_missed">Call Missed</string>
+    <string name="string_call_connecting">Connecting with NQC</string>
+    <string name="string_hindi">हिंदी</string>
+    <string name="string_english">English</string>
 
 </resources>

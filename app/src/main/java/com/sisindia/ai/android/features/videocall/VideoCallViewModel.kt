@@ -10,9 +10,13 @@ import com.droidcommons.preference.Prefs
 import com.sisindia.ai.android.R
 import com.sisindia.ai.android.base.IopsBaseViewModel
 import com.sisindia.ai.android.constants.NavigationConstants
+import com.sisindia.ai.android.constants.NavigationConstants.ON_STOP_RING_VNC_DECLINED
+import com.sisindia.ai.android.constants.NavigationConstants.ON_VIRTUAL_NC_TASK_ACCEPTED
 import com.sisindia.ai.android.constants.PrefConstants
+import com.sisindia.ai.android.features.uar.dialog.DialogListener
 import com.sisindia.ai.android.room.dao.VirtualNcDao
 import com.sisindia.ai.android.room.entities.AttachmentEntity
+import com.sisindia.ai.android.room.entities.VirtualNcMasterEntity
 import com.sisindia.ai.android.uimodels.vnc.VNCMetaDataBodyMO
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
@@ -39,9 +43,35 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
     val needToShowButtons = ObservableBoolean(false)
     val allVNCTaskCompleted = ObservableBoolean(false)
     val showNoRecordIcon = ObservableBoolean(true)
+    private var isSyncing = false
+    val obsShowAcceptDeclineButtons = ObservableBoolean(false)
+    val obsCallStatus = ObservableInt(0)
 
     var obsAttachment =
         ObservableField(AttachmentEntity(AttachmentEntity.AttachmentSourceType.VIDEO_CALL))
+
+    val dialogListener = object : DialogListener {
+
+        override fun onCrossButtonClick() {
+        }
+
+        override fun onViewAllPOAClick() {
+        }
+
+        override fun onYesButtonClicked() {
+        }
+
+        override fun onNoButtonClicked() {
+        }
+
+        override fun onHindiButtonClicked() {
+            openVideoCaptureActivity(true)
+        }
+
+        override fun onEnglishButtonClicked() {
+            openVideoCaptureActivity(false)
+        }
+    }
 
     fun onViewClicks(view: View) {
 
@@ -53,7 +83,34 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
                 message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA
                 liveData.postValue(message)
             }
+            R.id.vncQuesRefreshIcon -> {
+                getVirtualNcQuestionsFromAPI()
+            }
+
+            R.id.callAcceptButton -> {
+                message.what = NavigationConstants.OPEN_LANGUAGE_CHOOSE_DIALOG
+                liveData.postValue(message)
+            }
+
+            R.id.callRejectButton -> {
+
+                message.what = ON_STOP_RING_VNC_DECLINED
+                liveData.postValue(message)
+
+                obsShowAcceptDeclineButtons.set(true)
+                obsCallStatus.set(1)
+                callApiToUpdateQuestionStatus(false, "")
+            }
+
         }
+    }
+
+    private fun openVideoCaptureActivity(isHindiLanguage: Boolean) {
+        obsShowAcceptDeclineButtons.set(true)
+        obsCallStatus.set(3)
+        Prefs.putBoolean(PrefConstants.IS_HINDI_SELECTED, isHindiLanguage)
+        message.what = ON_VIRTUAL_NC_TASK_ACCEPTED
+        liveData.postValue(message)
     }
 
     fun getQuestionViaId(isFirstCall: Boolean = true) {
@@ -64,7 +121,7 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
                 if (entity != null) {
                     showNoRecordIcon.set(false)
 //                    needToShowButtons.set(true)
-                    vncQuestion.set(entity.questionName)
+                    vncQuestion.set(entity.questionEnglish)
 
                     /*if (!isFirstCall) {
                         message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA
@@ -156,5 +213,61 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
         showNoRecordIcon.set(false)
         needToShowButtons.set(false)
         vncQuestion.set("Done\nThank you for your valuable time")
+    }
+
+    private fun getVirtualNcQuestionsFromAPI() {
+
+        if (isSyncing) {
+            showToast("Syncing in progress, please wait!!!")
+            return
+        }
+        isSyncing = true
+        isLoading.set(View.VISIBLE)
+
+        addDisposable(
+            coreApi.getVirtualNCQuestion()
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({ response ->
+                    response.data?.takeIf { it.isNotEmpty() }?.let { data ->
+                        deleteAndInsertVNCData(data)
+                    }
+                }, { _ ->
+                    showToast("Internal sever error")
+                    setDefaultState()
+                })
+        )
+    }
+
+    private fun deleteAndInsertVNCData(data: List<VirtualNcMasterEntity>) {
+
+        addDisposable(
+            virtualNcDao.deleteVNCEntity()
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    addDisposable(
+                        virtualNcDao.insertAll(data)
+                            .subscribeOn(Schedulers.newThread())
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribe(
+                                {
+                                    setDefaultState()
+                                },
+                                { _ ->
+                                    setDefaultState()
+                                }
+                            )
+                    )
+                },
+                    { _ -> setDefaultState() }
+                )
+        )
+
+    }
+
+    private fun setDefaultState() {
+        isLoading.set(View.GONE)
+        isSyncing = false
     }
 }

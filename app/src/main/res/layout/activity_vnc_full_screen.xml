@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.sisindia.ai.android.features.videocall.VideoCallViewModel" />
+
+        <import type="android.view.View" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/ic_vnc_bg"
+        android:gravity="center"
+        android:padding="@dimen/_30ssp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/nqcText"
+            style="@style/OnlyFontFamily"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:text="@string/national_quality_center"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/_20ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/OnlyFontFamily"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/_15ssp"
+            app:callStatusCode="@{vm.obsCallStatus}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/nqcText" />
+
+        <com.droidcommons.views.roundedimageview.RoundedImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_20ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_vnc_guard" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/callAcceptButton"
+            style="@style/OnlyFontFamily"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableTop="@drawable/ic_call_accept"
+            android:gravity="center_horizontal"
+            android:onClick="@{vm::onViewClicks}"
+            android:text="@string/string_accept"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/_17ssp"
+            android:visibility="@{vm.obsShowAcceptDeclineButtons? View.GONE : View.VISIBLE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/callRejectButton"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/callRejectButton"
+            style="@style/OnlyFontFamily"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_30ssp"
+            android:drawableTop="@drawable/ic_call_reject"
+            android:gravity="center_horizontal"
+            android:onClick="@{vm::onViewClicks}"
+            android:text="@string/string_decline"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/_17ssp"
+            android:visibility="@{vm.obsShowAcceptDeclineButtons? View.GONE : View.VISIBLE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/callAcceptButton" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/OnlyFontFamily"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_30ssp"
+            android:drawableTop="@drawable/ic_big_missed_call"
+            android:gravity="center_horizontal"
+            android:text="@string/string_call_missed"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/_17ssp"
+            android:visibility="@{vm.obsCallStatus==2 ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <!--<FrameLayout
+            android:id="@+id/flCaptureVideo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />-->
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
