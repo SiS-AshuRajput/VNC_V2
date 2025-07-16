@@ -15,6 +15,7 @@ import com.sisindia.ai.android.features.register.DocumentCaptureActivity;
 import com.sisindia.ai.android.features.selfie.DutyOnOffSelfie;
 import com.sisindia.ai.android.features.videocall.VideoCallActivity;
 import com.sisindia.ai.android.features.videocall.VideoCallActivityV2;
+import com.sisindia.ai.android.features.videocall.VncFullScreenActivity;
 
 import dagger.Binds;
 import dagger.Module;
@@ -238,6 +239,10 @@ public abstract class ActivityBindingModule {
     @ActivityScoped
     @ContributesAndroidInjector
     abstract VideoCallActivityV2 bindVideoCallV2();
+
+    @ActivityScoped
+    @ContributesAndroidInjector
+    abstract VncFullScreenActivity bindVncFullScreen();
 
     @Binds
     abstract Application bindApplication(IopsApplication application);

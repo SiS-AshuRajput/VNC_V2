@@ -86,10 +86,11 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
     private void onOtpSubmitSuccess(AuthResponse authResponse) {
         if (authResponse != null) {
 
-            long delayTime = 32000;
+//            long delayTime = 32000;
             setIsLoading(false);
             isDataSyncing.set(true);
-            calculateLoadingPercentage(delayTime);
+//            calculateLoadingPercentage(delayTime);
+            calculateLoadingPercentage();
 
             //Delete AI profile from database
             addDisposable(aiProfileDao.deleteAiProfile()
@@ -133,14 +134,14 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
                         }, this::onApiError));
             });
 
-            oneTimeWorkerWithNetwork(CommonMasterDataWorker.class);
-            oneTimeWorkerWithNetwork(UserMasterDataWorkerV2.class);
+//            oneTimeWorkerWithNetwork(CommonMasterDataWorker.class);
+//            oneTimeWorkerWithNetwork(UserMasterDataWorkerV2.class);
 
             getVirtualNcQuestions();
 
-            Data rotaData = new Data.Builder().putInt(RotaTaskWorker.class.getSimpleName(),
+            /*Data rotaData = new Data.Builder().putInt(RotaTaskWorker.class.getSimpleName(),
                     RotaTaskWorker.RotaTaskWorkerType.SYNC_FROM_SERVER.getWorkerType()).build();
-            oneTimeWorkerWithInputData(RotaTaskWorker.class, rotaData);
+            oneTimeWorkerWithInputData(RotaTaskWorker.class, rotaData);*/
 
            /* Data grievanceData = new Data.Builder().putInt(GrievanceWorker.class.getSimpleName(),
                     GrievanceWorker.GrievanceWorkerType.SYNC_FROM_SERVER.getWorkerType()).build();
@@ -155,7 +156,7 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
             /*SYNCING EMPLOYEES AND FINE-REWARD DATA*/
 //            oneTimeWorkerWithNetwork(EmployeesRewardFineWorker.class);
 
-            handler.postDelayed(this::syncAtRiskAndIpPoaFromServer, delayTime);
+//            handler.postDelayed(this::syncAtRiskAndIpPoaFromServer, delayTime);
 
         } else {
             Toast.makeText(getApplication(), "Invalid Authentication", Toast.LENGTH_SHORT).show();
@@ -225,9 +226,10 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
     private CountDownTimer cTimer = null;
     public ObservableInt percentageTime = new ObservableInt(0);
 
-    private void calculateLoadingPercentage(long loaderTime) {
-        long finalTime = loaderTime + 4000;
-        cTimer = new CountDownTimer(finalTime, 2000) {
+//    private void calculateLoadingPercentage(long loaderTime) {
+    /*private void calculateLoadingPercentage() {
+        long finalTime = 10000;
+        cTimer = new CountDownTimer(finalTime, 1000) {
             public void onTick(long tickTime) {
                 int percentage = (int) ((tickTime * 100) / finalTime);
                 int updatedPercentage = 100 - percentage;
@@ -238,6 +240,36 @@ public class EnterOtpViewModel extends IopsBaseViewModel {
             }
 
             public void onFinish() {
+                message.what = OPEN_DASH_BOARD;
+                liveData.postValue(message);
+            }
+        };
+        cTimer.start();
+    }*/
+
+    private void calculateLoadingPercentage() {
+        long finalTime = 10000;
+        long tickInterval = 1000;
+        cTimer = new CountDownTimer(finalTime, tickInterval) {
+            int elapsedSeconds = 0;
+
+            public void onTick(long millisUntilFinished) {
+                elapsedSeconds++;
+                int updatedPercentage = (int) ((elapsedSeconds * 100) / (finalTime / tickInterval));
+                percentageTime.set(updatedPercentage);
+                message.what = ON_UPDATING_LOADING_TIME;
+                message.arg1 = updatedPercentage;
+                liveData.postValue(message);
+            }
+
+            public void onFinish() {
+                percentageTime.set(100);
+                message.what = ON_UPDATING_LOADING_TIME;
+                message.arg1 = 100;
+                liveData.postValue(message);
+
+                message.what = OPEN_DASH_BOARD;
+                liveData.postValue(message);
             }
         };
         cTimer.start();

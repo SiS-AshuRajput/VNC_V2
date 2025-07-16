@@ -19,7 +19,10 @@ public class VirtualNcMasterEntity {
     public int id;
 
     @SerializedName("questionName")
-    public String questionName;
+    public String questionEnglish;
+
+    @SerializedName("questionHindi")
+    public String questionHindi;
 
     @SerializedName("questionDescription")
     public String questionDescription;

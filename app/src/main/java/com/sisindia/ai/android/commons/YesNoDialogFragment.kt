@@ -63,12 +63,14 @@ class YesNoDialogFragment : DialogFragment() {
 
         binding.dialogYesButton.setOnClickListener {
             if (::listener.isInitialized)
-                listener.onYesButtonClicked()
+//                listener.onYesButtonClicked()
+                listener.onEnglishButtonClicked()
             dismiss()
         }
         binding.dialogNoButton.setOnClickListener {
             if (::listener.isInitialized)
-                listener.onNoButtonClicked()
+//                listener.onNoButtonClicked()
+                listener.onHindiButtonClicked()
             dismiss()
         }
         return binding.root

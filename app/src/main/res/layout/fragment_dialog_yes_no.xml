@@ -21,7 +21,8 @@
         android:paddingEnd="@dimen/_16sdp"
         android:paddingBottom="@dimen/_26sdp">
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/OnlyFontFamily"
             android:id="@+id/dialogMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -35,21 +36,23 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/OnlyFontFamily"
             android:id="@+id/dialogNoButton"
             android:layout_width="@dimen/_70sdp"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginTop="@dimen/_20sdp"
             android:background="@drawable/border_round_red_body"
             android:gravity="center"
-            android:text="@string/string_no"
+            android:text="@string/string_hindi"
             android:textColor="@color/colorWhite"
             android:textSize="@dimen/_11ssp"
             app:layout_constraintEnd_toStartOf="@id/dialogYesButton"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dialogMessage" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/OnlyFontFamily"
             android:id="@+id/dialogYesButton"
             android:layout_width="@dimen/_70sdp"
             android:layout_height="@dimen/_30sdp"
@@ -57,7 +60,7 @@
             android:layout_marginTop="@dimen/_20sdp"
             android:background="@drawable/border_round_red_body"
             android:gravity="center"
-            android:text="@string/string_yes"
+            android:text="@string/string_english"
             android:textColor="@color/colorWhite"
             android:textSize="@dimen/_11ssp"
             app:layout_constraintEnd_toEndOf="parent"

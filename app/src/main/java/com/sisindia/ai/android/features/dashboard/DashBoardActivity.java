@@ -661,6 +661,14 @@ public class DashBoardActivity extends IopsBaseActivity {
             fragment.setCancelable(false);
             fragment.initDialogListener(new DialogListener() {
                 @Override
+                public void onEnglishButtonClicked() {
+                }
+
+                @Override
+                public void onHindiButtonClicked() {
+                }
+
+                @Override
                 public void onCrossButtonClick() {
                     fragment.dismissAllowingStateLoss();
                 }
@@ -690,6 +698,14 @@ public class DashBoardActivity extends IopsBaseActivity {
         fragment.setCancelable(false);
         fragment.initDialogListener(new DialogListener() {
             @Override
+            public void onEnglishButtonClicked() {
+            }
+
+            @Override
+            public void onHindiButtonClicked() {
+            }
+
+            @Override
             public void onCrossButtonClick() {
 
             }
@@ -717,6 +733,14 @@ public class DashBoardActivity extends IopsBaseActivity {
         YesNoDialogFragment fragment = YesNoDialogFragment.newSingleButtonInstance(errorMsg);
         fragment.setCancelable(false);
         fragment.initDialogListener(new DialogListener() {
+            @Override
+            public void onEnglishButtonClicked() {
+            }
+
+            @Override
+            public void onHindiButtonClicked() {
+            }
+
             @Override
             public void onCrossButtonClick() {
 

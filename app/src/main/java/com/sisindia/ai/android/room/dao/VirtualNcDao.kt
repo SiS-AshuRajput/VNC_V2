@@ -15,4 +15,7 @@ abstract class VirtualNcDao : BaseDao<VirtualNcMasterEntity> {
     @Query("SELECT * from VirtualNcMasterEntity where id=:id")
     abstract fun fetchVNcQuestion(id: Int): Single<VirtualNcMasterEntity>
 
+    @Query("DELETE FROM VirtualNcMasterEntity")
+    abstract fun deleteVNCEntity(): Single<Int>
+
 }

@@ -888,16 +888,15 @@ fun AppCompatTextView.postTagged(postCount: Int, qrTaggedCount: Int) {
     } else visibility = View.GONE
 }
 
-/*@SuppressLint("SetJavaScriptEnabled")
-@BindingAdapter(value = ["webViewUrl"])
-fun WebView.bindWebView(webViewUrl: String) {
-    settings.javaScriptEnabled = true
-    settings.defaultTextEncodingName = "utf-8"
-    webViewClient = object : WebViewClient() {
-        override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
-            view?.loadUrl(url)
-            return true
+@BindingAdapter(value = ["callStatusCode"])
+fun AppCompatTextView.bindCallStatusMsg(statusCode: Int) {
+    text = when (statusCode) {
+        0 -> resources.getString(R.string.string_calling)
+        1 -> resources.getString(R.string.string_call_declined)
+        2 -> resources.getString(R.string.string_call_missed)
+        3 -> resources.getString(R.string.string_call_connecting)
+        else -> {
+            ""
         }
     }
-    loadUrl(webViewUrl)
-}*/
+}
