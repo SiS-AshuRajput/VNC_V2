@@ -25,12 +25,14 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import com.droidcommons.preference.Prefs
 import com.sisindia.ai.android.R
 import com.sisindia.ai.android.base.IopsBaseFragment
 import com.sisindia.ai.android.constants.IntentConstants.QUESTION_MASTER_ID
 import com.sisindia.ai.android.constants.IntentConstants.VIDEO_CALL_SITE_ID
 import com.sisindia.ai.android.constants.IntentConstants.VIDEO_CALL_TASK_ID
 import com.sisindia.ai.android.constants.NavigationConstants
+import com.sisindia.ai.android.constants.PrefConstants
 import com.sisindia.ai.android.databinding.FragmentCaptureVideoBinding
 import com.sisindia.ai.android.room.entities.AttachmentEntity
 import com.sisindia.ai.android.utils.FileUtils
@@ -165,6 +167,17 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
         liveData.observe(this) { message: Message ->
             when (message.what) {
                 NavigationConstants.START_AUTO_CAPTURE_TIMER -> {
+                    val cameraFlag = message.obj as String
+                    cameraFlag.let {
+                        if (cameraFlag == "B" && lensFacing != CameraSelector.LENS_FACING_BACK) {
+                            try {
+                                lensFacing = CameraSelector.LENS_FACING_BACK
+                                bindCameraUseCases()
+                            } catch (exc: Exception) {
+                                exc.printStackTrace()
+                            }
+                        }
+                    }
                     speakText()
                     initSelfieTimer()
                 }
@@ -195,9 +208,12 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
         tts = TextToSpeech(activity) { status ->
             if (status == TextToSpeech.SUCCESS) {
 //                val result = tts?.setLanguage(Locale.US)
-                val result = tts?.setLanguage(Locale.ENGLISH)
-//                speakText(englishResponse, Locale.ENGLISH)
-                // speakText(hindiResponse, Locale("hi", "IN"))
+                val result: Int? = if (Prefs.getBoolean(PrefConstants.IS_HINDI_SELECTED)) {
+                    tts?.setLanguage(Locale("hi", "IN"))
+                } else {
+//                    tts?.setLanguage(Locale.ENGLISH)
+                    tts?.setLanguage(Locale("en", "IN"))
+                }
 
                 if (result != TextToSpeech.LANG_MISSING_DATA &&
                     result != TextToSpeech.LANG_NOT_SUPPORTED) {
@@ -284,11 +300,6 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
 
     /** Method used to re-draw the camera UI controls, called every time configuration changes. */
     private fun updateCameraUi() {
-
-        /*if (isSelfieRequested) {
-            binding.ivSwitchLens.visibility = View.VISIBLE
-            binding.ivSelfieTimer.visibility = View.VISIBLE
-        }*/
 
         // Listener for button used to capture photo
         /*binding.fabCapture.setOnClickListener {
@@ -431,10 +442,12 @@ class CaptureVideoFragmentV1 : IopsBaseFragment() {
             return
         }
 
-//        speakText(englishResponse, Locale.ENGLISH)
-//         speakText(hindiResponse, Locale("hi", "IN"))
+        val result: Int? = if (Prefs.getBoolean(PrefConstants.IS_HINDI_SELECTED)) {
+            tts?.setLanguage(Locale("hi", "IN"))
+        } else {
+            tts?.setLanguage(Locale("en", "IN"))
+        }
 
-        val result = tts?.setLanguage(Locale.ENGLISH)
         if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
             Toast.makeText(activity, "Language not supported or missing data", Toast.LENGTH_SHORT).show()
             // Optionally prompt user to install language data
