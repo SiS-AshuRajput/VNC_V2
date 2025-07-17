@@ -44,7 +44,7 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
     val allVNCTaskCompleted = ObservableBoolean(false)
     val showNoRecordIcon = ObservableBoolean(true)
     private var isSyncing = false
-    val obsShowAcceptDeclineButtons = ObservableBoolean(false)
+    val obsShowAcceptDeclineButtons = ObservableBoolean(true)
     val obsCallStatus = ObservableInt(0)
 
     var obsAttachment =
@@ -88,32 +88,30 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
             }
 
             R.id.callAcceptButton -> {
+                obsShowAcceptDeclineButtons.set(false)
                 message.what = NavigationConstants.OPEN_LANGUAGE_CHOOSE_DIALOG
                 liveData.postValue(message)
             }
 
             R.id.callRejectButton -> {
-
                 message.what = ON_STOP_RING_VNC_DECLINED
                 liveData.postValue(message)
-
-                obsShowAcceptDeclineButtons.set(true)
+                obsShowAcceptDeclineButtons.set(false)
                 obsCallStatus.set(1)
                 callApiToUpdateQuestionStatus(false, "")
             }
-
         }
     }
 
     private fun openVideoCaptureActivity(isHindiLanguage: Boolean) {
-        obsShowAcceptDeclineButtons.set(true)
+        obsShowAcceptDeclineButtons.set(false)
         obsCallStatus.set(3)
         Prefs.putBoolean(PrefConstants.IS_HINDI_SELECTED, isHindiLanguage)
         message.what = ON_VIRTUAL_NC_TASK_ACCEPTED
         liveData.postValue(message)
     }
 
-    fun getQuestionViaId(isFirstCall: Boolean = true) {
+    fun getQuestionViaId() {
         addDisposable(virtualNcDao.fetchVNcQuestion(obsQuestionId.get())
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -121,13 +119,10 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
                 if (entity != null) {
                     showNoRecordIcon.set(false)
 //                    needToShowButtons.set(true)
-                    vncQuestion.set(entity.questionEnglish)
-
-                    /*if (!isFirstCall) {
-                        message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA
-                        liveData.postValue(message)
-                    }*/
-
+                    if (Prefs.getBoolean(PrefConstants.IS_HINDI_SELECTED))
+                        vncQuestion.set(entity.questionHindi)
+                    else
+                        vncQuestion.set(entity.questionEnglish)
                     message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA
                     liveData.postValue(message)
 
@@ -174,6 +169,7 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
         isLoading.set(View.VISIBLE)
         val body = VNCMetaDataBodyMO()
         body.questionId = obsQuestionId.get()
+        body.questionTypeId = if (Prefs.getBoolean(PrefConstants.IS_HINDI_SELECTED)) 1 else 2
         body.employeeId = Prefs.getInt(PrefConstants.AREA_INSPECTOR_ID)
         body.siteId = obsSideId.get()
         body.taskId = obsTaskId.get()
@@ -189,7 +185,7 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
                     if (it.data != null && it.data.questionId > 0) {
                         obsQuestionId.set(it.data.questionId)
                         obsTaskId.set(it.data.taskId)
-                        getQuestionViaId(false)
+                        getQuestionViaId()
                     } else {
                         thankYouMessage()
                     }
@@ -199,6 +195,7 @@ class VideoCallViewModel @Inject constructor(val app: Application) : IopsBaseVie
             }, { throwable: Throwable? ->
                 throwable?.printStackTrace()
                 isLoading.set(View.GONE)
+                showToast("Internal server error")
             }))
     }
 

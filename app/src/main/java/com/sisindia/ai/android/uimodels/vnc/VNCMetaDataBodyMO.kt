@@ -6,6 +6,8 @@ import org.threeten.bp.LocalDateTime
 data class VNCMetaDataBodyMO(
     @SerializedName("questionId")
     var questionId: Int? = 0,
+    @SerializedName("questionTypeId")
+    var questionTypeId: Int? = 0,
     @SerializedName("employeeId")
     var employeeId: Int? = 0,
     @SerializedName("siteId")

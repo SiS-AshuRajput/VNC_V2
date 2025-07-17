@@ -80,13 +80,15 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({ entity ->
                 if (entity != null) {
-                    obsVNCQuestion.set(entity.questionEnglish)
+                    if (Prefs.getBoolean(PrefConstants.IS_HINDI_SELECTED))
+                        obsVNCQuestion.set(entity.questionHindi)
+                    else
+                        obsVNCQuestion.set(entity.questionEnglish)
+
                     message.what = NavigationConstants.START_AUTO_CAPTURE_TIMER
+                    message.obj = entity.questionConfig
                     liveData.postValue(message)
-                    /*if (!isFirstCall) {
-                        message.what = NavigationConstants.OPEN_VIRTUAL_NC_TASK_CAMERA
-                        liveData.postValue(message)
-                    }*/
+
                 } else {
                     thankYouMessage()
                 }
@@ -121,6 +123,7 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
             }, { throwable: Throwable? ->
                 throwable?.printStackTrace()
                 selfieLoader.set(View.GONE)
+                showToast("Internal server error")
             }))
     }
 
@@ -129,6 +132,7 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
         selfieLoader.set(View.VISIBLE)
         val body = VNCMetaDataBodyMO()
         body.questionId = obsQuestionId.get()
+        body.questionTypeId = if (Prefs.getBoolean(PrefConstants.IS_HINDI_SELECTED)) 1 else 2
         body.employeeId = Prefs.getInt(PrefConstants.AREA_INSPECTOR_ID)
         body.siteId = obsSideId.get()
         body.taskId = obsTaskId.get()
@@ -155,6 +159,7 @@ class CaptureVideoViewModel @Inject constructor(application: Application) :
             }, { throwable: Throwable? ->
                 throwable?.printStackTrace()
                 selfieLoader.set(View.GONE)
+                showToast("Internal server error")
             }))
     }
 

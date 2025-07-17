@@ -12,7 +12,11 @@ import com.droidcommons.preference.Prefs
 import com.sisindia.ai.android.R
 import com.sisindia.ai.android.base.IopsBaseActivity
 import com.sisindia.ai.android.commons.YesNoDialogFragment
-import com.sisindia.ai.android.constants.IntentConstants
+import com.sisindia.ai.android.constants.IntentConstants.IS_CALL_ACCEPTED
+import com.sisindia.ai.android.constants.IntentConstants.NOTIFICATION_ID
+import com.sisindia.ai.android.constants.IntentConstants.QUESTION_MASTER_ID
+import com.sisindia.ai.android.constants.IntentConstants.VIDEO_CALL_SITE_ID
+import com.sisindia.ai.android.constants.IntentConstants.VIDEO_CALL_TASK_ID
 import com.sisindia.ai.android.constants.NavigationConstants
 import com.sisindia.ai.android.constants.PrefConstants
 import com.sisindia.ai.android.databinding.ActivityVncFullScreenBinding
@@ -49,7 +53,7 @@ class VncFullScreenActivity : IopsBaseActivity() {
 
         Timber.e(Prefs.getString(PrefConstants.FCM_TOKEN))
         if (!isCallAccepted) {
-            viewModel.obsShowAcceptDeclineButtons.set(true)
+            viewModel.obsShowAcceptDeclineButtons.set(false)
             viewModel.obsCallStatus.set(1)
             viewModel.callApiToUpdateQuestionStatus(false)
         } else {
@@ -59,32 +63,36 @@ class VncFullScreenActivity : IopsBaseActivity() {
         }
     }
 
+    private var strMasterId: String = ""
+    private var strTaskId: String = ""
+    private var strSiteId: String = ""
+
     override fun extractBundle() {
         intent.extras?.let { bundle ->
-            if (bundle.containsKey(IntentConstants.QUESTION_MASTER_ID)) {
-                val masterId = bundle.getString(IntentConstants.QUESTION_MASTER_ID)
-                masterId?.toInt().let { id ->
+            if (bundle.containsKey(QUESTION_MASTER_ID)) {
+                strMasterId = bundle.getString(QUESTION_MASTER_ID) ?: ""
+                /*masterId?.toInt().let { id ->
                     viewModel.obsQuestionId.set(id!!)
-                }
+                }*/
             }
-            if (bundle.containsKey(IntentConstants.VIDEO_CALL_TASK_ID)) {
-                val taskId = bundle.getString(IntentConstants.VIDEO_CALL_TASK_ID)
-                taskId?.toInt().let { id ->
+            if (bundle.containsKey(VIDEO_CALL_TASK_ID)) {
+                strTaskId = bundle.getString(VIDEO_CALL_TASK_ID) ?: ""
+                /*taskId?.toInt().let { id ->
                     viewModel.obsTaskId.set(id!!)
-                }
+                }*/
             }
-            if (bundle.containsKey(IntentConstants.VIDEO_CALL_SITE_ID)) {
-                val siteId = bundle.getString(IntentConstants.VIDEO_CALL_SITE_ID)
-                siteId?.toInt().let { id ->
+            if (bundle.containsKey(VIDEO_CALL_SITE_ID)) {
+                strSiteId = bundle.getString(VIDEO_CALL_SITE_ID) ?: ""
+                /*siteId?.toInt().let { id ->
                     viewModel.obsSideId.set(id!!)
-                }
+                }*/
             }
-            if (bundle.containsKey(IntentConstants.IS_CALL_ACCEPTED)) {
-                isCallAccepted = bundle.getBoolean(IntentConstants.IS_CALL_ACCEPTED)
+            if (bundle.containsKey(IS_CALL_ACCEPTED)) {
+                isCallAccepted = bundle.getBoolean(IS_CALL_ACCEPTED)
 
-                if (bundle.containsKey(IntentConstants.NOTIFICATION_ID)) {
+                if (bundle.containsKey(NOTIFICATION_ID)) {
                     val notificationManager = NotificationManagerCompat.from(this)
-                    val id = bundle.getString(IntentConstants.NOTIFICATION_ID)
+                    val id = bundle.getString(NOTIFICATION_ID)
                     id?.toInt()?.let {
                         notificationManager.cancel(it)
                     }
@@ -111,7 +119,11 @@ class VncFullScreenActivity : IopsBaseActivity() {
     }
 
     private fun initVideoCallActivity() {
-        startActivity(Intent(this, VideoCallActivityV2::class.java))
+        startActivity(Intent(this, VideoCallActivityV2::class.java)
+            .putExtra(IS_CALL_ACCEPTED, true)
+            .putExtra(QUESTION_MASTER_ID, strMasterId)
+            .putExtra(VIDEO_CALL_TASK_ID, strTaskId)
+            .putExtra(VIDEO_CALL_SITE_ID, strSiteId))
         finish()
     }
 
@@ -126,12 +138,12 @@ class VncFullScreenActivity : IopsBaseActivity() {
     }
 
     private fun startTimeoutTimer() {
-        timer = object : CountDownTimer(20000, 1000) {
+        timer = object : CountDownTimer(60000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
             }
 
             override fun onFinish() {
-                viewModel.obsShowAcceptDeclineButtons.set(true)
+                viewModel.obsShowAcceptDeclineButtons.set(false)
                 viewModel.obsCallStatus.set(2)
                 stopRingtoneAndTimer()
             }
@@ -148,10 +160,8 @@ class VncFullScreenActivity : IopsBaseActivity() {
     }
 
     private fun openConfirmationDialog() {
-        val dialog =
-            YesNoDialogFragment.newInstance("Choose your language")
-        dialog.show(this.supportFragmentManager,
-            YesNoDialogFragment::class.java.simpleName)
+        val dialog = YesNoDialogFragment.newInstance("Choose your language")
+        dialog.show(this.supportFragmentManager, YesNoDialogFragment::class.java.simpleName)
         dialog.initDialogListener(viewModel.dialogListener)
         dialog.isCancelable = false
     }
